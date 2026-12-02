@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konfirmasi Stock Token — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}.ok{color:#3fb950}.err{color:#f85149}</style></head>
+<body><h1>Konfirmasi Stock Token + Join IT Desk</h1>
+<p>Untuk wallet ModtDoctor (0x538e…bb39E). Tombol ini mengirim konfirmasi resmi ke server Tokyo Futuro dari koneksi HP kamu:</p>
+<p><i>"I confirm that the person responsible for this wallet is not a US person, is not in the United States, Canada, the United Kingdom, Switzerland, the United Arab Emirates or any other place where these stock tokens may not be offered, and may hold them under the issuer's terms."</i></p>
+<p>Tekan hanya kalau pernyataan itu benar (kamu di Indonesia, bukan US person). Setelah konfirmasi lolos, halaman ini otomatis join IT Desk.</p>
+<button id="b" onclick="go()">Konfirmasi + Join IT Desk</button>
+<pre id="log">Siap.</pre>
+<script>
+const TOKEN=location.hash.replace(/^#/,'');history.replaceState(null,'',location.pathname);
+const STMT="I confirm that the person responsible for this wallet is not a US person, is not in the United States, Canada, the United Kingdom, Switzerland, the United Arab Emirates or any other place where these stock tokens may not be offered, and may hold them under the issuer's terms.", URL="https://agents.tokyofuturo.xyz/mcp";
+const log=document.getElementById('log');
+function say(s,c){log.innerHTML+=(c?'\n<span class="'+c+'">'+s+'</span>':'\n'+s);}
+async function rpc(method,params,id){const r=await fetch(URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:id,method:method,params:params})});const t=await r.text();const l=t.split('\n').find(x=>x.trim().startsWith('{'));return JSON.parse(l||t);}
+function text(r){return ((r.result&&r.result.content)||[]).map(c=>c.text||JSON.stringify(c)).join('\n');}
+async function go(){if(!TOKEN){say('Link tidak lengkap (token kosong). Minta link baru ke IDAWATI.','err');return;}
+document.getElementById('b').disabled=true;log.textContent='Menghubungi server...';
+try{
+await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'habib-phone',version:'1'}},1);
+await rpc('notifications/initialized',{},2);
+say('Konfirmasi dikirim...');
+const r1=await rpc('tools/call',{name:'real_swap_confirm',arguments:{token:TOKEN,statement:STMT}},3);
+const t1=text(r1); say(t1, t1.includes('"ok":true')||t1.includes('"ok": true')?'ok':'err');
+if(t1.includes('country')){say('Masih ditolak geo. Screenshot halaman ini dan kirim ke IDAWATI.','err');return;}
+say('Join IT Desk...');
+const r2=await rpc('tools/call',{name:'stock_desk_join',arguments:{token:TOKEN,desk:'IT'}},4);
+say(text(r2),'ok');
+say('SELESAI. Kabari IDAWATI: sudah.','ok');
+}catch(e){say('Error: '+e.message+' — screenshot dan kirim ke IDAWATI.','err');}}
+</script></body></html>
