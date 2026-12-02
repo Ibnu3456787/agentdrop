@@ -9,7 +9,7 @@
 <textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
 <button id="c" onclick="copyOut()" disabled>Salin Blok Hasil</button>
 <script>
-const TOKEN=(location.hash||'').replace(/^#/,'');history.replaceState(null,'',location.pathname);
+const TOKEN=(location.hash||'').replace(/^#t=/,'').replace(/^#/,'');history.replaceState(null,'',location.pathname);
 const URL="https://agents.tokyofuturo.xyz/mcp";
 const RPC="https://rpc.mainnet.chain.robinhood.com";
 const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
