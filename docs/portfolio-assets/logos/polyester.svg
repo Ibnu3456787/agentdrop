@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><style>
+    #light-icon {
+      display: inline;
+    }
+    #dark-icon {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #light-icon {
+        display: none;
+      }
+      #dark-icon {
+        display: inline;
+      }
+    }
+  </style><g id="light-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g clip-path="url(#SvgjsClipPath1038)"><rect width="1000" height="1000" fill="#ffffff"></rect><g transform="matrix(1.25,0,0,1.25,0,0)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="800"><svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.012207" y="0.229599" width="799.235" height="799.235" fill="#FA2F6F"></rect>
+<path d="M534.657 511.855C528.48 514.855 522.186 511.561 521.127 505.09L521.068 505.031C505.714 411.142 473.653 319.077 427.885 233.835C424.767 227.952 426.061 220.776 430.944 218.54C477.006 196.656 549.717 233.071 587.014 313.37C624.605 393.67 596.603 483.383 534.657 511.855Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M117.257 399.847C117.257 243.895 243.678 117.474 399.63 117.474C555.582 117.474 682.003 243.895 682.003 399.847C682.003 555.8 555.582 682.22 399.63 682.22C243.678 682.22 117.257 555.8 117.257 399.847ZM304.27 435.909C349.803 543.152 457.222 600.097 544.229 563.153C631.235 526.209 664.884 409.318 619.352 302.134C573.819 194.891 466.399 137.946 379.393 174.89C292.387 211.834 258.737 328.724 304.27 435.909Z" fill="white"></path>
+</svg></svg></g></g><defs><clipPath id="SvgjsClipPath1038"><rect width="1000" height="1000" x="0" y="0" rx="350" ry="350"></rect></clipPath></defs></svg></g><g id="dark-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g clip-path="url(#SvgjsClipPath1039)"><rect width="1000" height="1000" fill="#ffffff"></rect><g transform="matrix(1.25,0,0,1.25,0,0)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="800"><svg width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.012207" y="0.229599" width="799.235" height="799.235" fill="#FA2F6F"></rect>
+<path d="M534.657 511.855C528.48 514.855 522.186 511.561 521.127 505.09L521.068 505.031C505.714 411.142 473.653 319.077 427.885 233.835C424.767 227.952 426.061 220.776 430.944 218.54C477.006 196.656 549.717 233.071 587.014 313.37C624.605 393.67 596.603 483.383 534.657 511.855Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M117.257 399.847C117.257 243.895 243.678 117.474 399.63 117.474C555.582 117.474 682.003 243.895 682.003 399.847C682.003 555.8 555.582 682.22 399.63 682.22C243.678 682.22 117.257 555.8 117.257 399.847ZM304.27 435.909C349.803 543.152 457.222 600.097 544.229 563.153C631.235 526.209 664.884 409.318 619.352 302.134C573.819 194.891 466.399 137.946 379.393 174.89C292.387 211.834 258.737 328.724 304.27 435.909Z" fill="white"></path>
+</svg></svg></g></g><defs><clipPath id="SvgjsClipPath1039"><rect width="1000" height="1000" x="0" y="0" rx="350" ry="350"></rect></clipPath></defs></svg></g></svg>
