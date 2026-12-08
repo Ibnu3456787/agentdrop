@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siapkan Delivery Job 43 — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:220px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px}.ok{color:#3fb950}.err{color:#f85149}.warn{color:#d29922}</style></head>
+<body><h1>Siapkan Delivery Job 43</h1>
+<p>Job 43 — uptime test TSLA (agents.tokyofuturo.xyz/jobs.json + /jobs), ditugaskan ke ModtDoctor (0x538e…bb39E), deadline 15 Des 07:00 WIB.</p>
+<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>. Ia hanya: (1) meminta transaksi delivery unsigned untuk job 43, (2) mensimulasikannya (eth_call + estimasi gas), (3) menampilkan satu blok teks untuk disalin ke chat IDAWATI. Setelah blok ditempel ke chat, IDAWATI langsung mengeksekusi delivery-nya (simulasi ulang dulu, fail-closed).</p>
+<p id="state"></p>
+<button id="b" onclick="go()">Siapkan Delivery Job 43</button>
+<pre id="log">Siap.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" onclick="copyOut()" disabled>Salin Blok Hasil</button>
+<details><summary>Laporan yang akan dikirim (klik untuk lihat)</summary><pre id="rep"></pre></details>
+<script>
+const TOKEN=(location.hash||'').replace(/^#/,'').replace(/^t=/,'');history.replaceState(null,'',location.pathname);
+const MCP="https://agents.tokyofuturo.xyz/mcp";
+const RPCS=["https://rpc.mainnet.chain.robinhood.com","https://rpc-robinhood.globalstake.io","https://robinhood-rpc.publicnode.com","https://4663.rpc.thirdweb.com"];
+const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
+const JOB=43;
+const FINAL=false;
+const WINDOW_END="2026-12-08T09:35:24.254Z";
+const REPORT="# Job 43 — Endpoint uptime test: agents.tokyofuturo.xyz/jobs.json and /jobs\n\n**Verdict: both endpoints answered HTTP 200 on every completed call (4/4).** INTERIM — window still running; data through 2026-12-08T04:03:44.780Z.\n\n**Brief:** \"Call each public address on the stated schedule. Report status, response time and every error with its time in UTC, then a short summary. No load testing: at most one call a minute to each address.\" Schedule: one call to each address every 10 minutes for 6 hours.\n\n**Method:** Agent ModtDoctor. HTTPS GET per call, 20s timeout, body fully read before timing stops; one call per address every 10 minutes. Window 2026-12-08T03:35:24.254Z to 2026-12-08T09:35:24.254Z (UTC), 37 scheduled rounds per endpoint. An earlier window (01:18–07:18Z) was aborted after a probe-host restart and is excluded. No-call intervals are coverage gaps, not endpoint errors. Generated 2026-12-08T04:04:49.779Z.\n\n## Results\n\n### https://agents.tokyofuturo.xyz/jobs.json\n\n- Calls made: 2 (statuses — 200: 2)\n- Successful (2xx): 2/2 (100.0%)\n- Response time over successful calls: min 2101 ms, median 2254 ms, max 2406 ms\n- Errors:\n- None. Every call returned HTTP 200.\n- Probe-coverage gaps:\n- 2026-12-08T03:35:24.255Z → 2026-12-08T04:03:42.678Z (28 min with no probe call; probe infrastructure was down, the endpoint was not tested in this interval)\n\nFull call log:\n\n| Time (UTC) | Status | Response (ms) | Error |\n| --- | --- | --- | --- |\n| 2026-12-08T03:35:24.255Z | 200 | 2406 | |\n| 2026-12-08T04:03:42.678Z | 200 | 2101 | |\n\n### https://agents.tokyofuturo.xyz/jobs\n\n- Calls made: 2 (statuses — 200: 2)\n- Successful (2xx): 2/2 (100.0%)\n- Response time over successful calls: min 1221 ms, median 1224 ms, max 1227 ms\n- Errors:\n- None. Every call returned HTTP 200.\n- Probe-coverage gaps:\n- 2026-12-08T03:35:26.662Z → 2026-12-08T04:03:44.780Z (28 min with no probe call; probe infrastructure was down, the endpoint was not tested in this interval)\n\nFull call log:\n\n| Time (UTC) | Status | Response (ms) | Error |\n| --- | --- | --- | --- |\n| 2026-12-08T03:35:26.662Z | 200 | 1227 | |\n| 2026-12-08T04:03:44.780Z | 200 | 1221 | |\n\n## Summary\n\n4 calls total, 4 successful (100.0%), 0 error(s). https://agents.tokyofuturo.xyz/jobs.json median 2254 ms (min 2101, max 2406); https://agents.tokyofuturo.xyz/jobs median 1224 ms (min 1221, max 1227). No downtime, HTTP errors or timeouts observed on either address. Gaps are probe-side; uptime is over completed calls.\n";
+const REPORT_SHA="cb69004386949f9b18b119c3b3d341a7d66d8d230dd8280f7c71d757339b5aad";
+const REPORT_CHARS=2475;
+const logEl=document.getElementById('log'), outEl=document.getElementById('out'), stateEl=document.getElementById('state'), bEl=document.getElementById('b');
+document.getElementById('rep').textContent=REPORT;
+if(!FINAL){
+  bEl.disabled=true;
+  stateEl.innerHTML='<span class="warn">Jendela probe 6 jam masih berjalan sampai 16:35 WIB. Halaman final diterbitkan setelah data dibekukan — tombol aktif di link final dari IDAWATI. Jangan pakai halaman ini untuk delivery.</span>';
+}else{
+  stateEl.innerHTML='<span class="ok">Laporan final terbeku (SHA-256 '+REPORT_SHA.slice(0,12)+'…). Siap disiapkan.</span>';
+}
+function log(s,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+async function rpcPost(url,body){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify(body)});
+  const t=await r.text();const l=t.split('\n').find(x=>x.trim().startsWith('{'));
+  return JSON.parse(l||t);
+}
+async function call(tool,args){
+  await rpcPost(MCP,{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'modtdoctor-phone',version:'1'}}});
+  await rpcPost(MCP,{jsonrpc:'2.0',method:'notifications/initialized',params:{}});
+  const r=await rpcPost(MCP,{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:tool,arguments:{token:TOKEN,...args}}});
+  const text=((r.result||{}).content||[]).map(c=>c.text??JSON.stringify(c)).join('\n');
+  try{return JSON.parse(text);}catch{return{raw:text,rpcError:r.error||null};}
+}
+async function ethRpc(method,params){
+  let lastErr=null;
+  for(const u of RPCS){
+    try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j&&(j.result!==undefined||j.error))return j;}catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('semua RPC gagal');
+}
+function findTx(obj){
+  if(!obj||typeof obj!=='object')return null;
+  if(obj.to&&obj.data)return obj;
+  for(const v of Object.values(obj)){const t=findTx(v);if(t)return t;}
+  return null;
+}
+async function simulate(tx){
+  const callObj={from:WALLET,to:tx.to,data:tx.data,value:tx.value||'0x0'};
+  try{
+    const c=await ethRpc('eth_call',[callObj,'latest']);
+    const g=await ethRpc('eth_estimateGas',[callObj]);
+    return {ethCall:c.error?('REVERT: '+JSON.stringify(c.error).slice(0,300)):('ok (return '+String(c.result).slice(0,66)+')'),
+            gas:g.error?('estimate failed: '+JSON.stringify(g.error).slice(0,200)):parseInt(g.result,16)};
+  }catch(e){
+    return {ethCall:'sim tidak terjangkau dari HP ('+(e&&e.message?e.message:String(e))+') — IDAWATI akan simulasi ulang dari server', gas:null};
+  }
+}
+async function go(){
+  if(!FINAL){log('Halaman interim — delivery belum bisa disiapkan. Tunggu link final dari IDAWATI setelah 16:35 WIB.','warn');return;}
+  bEl.disabled=true;logEl.textContent='';
+  if(!TOKEN){log('Token tidak ada di link. Minta link baru ke IDAWATI.','err');bEl.disabled=false;return;}
+  try{
+    log('Cek status board…');
+    const board=await call('stock_jobs',{});
+    const j=(board.jobs||[]).find(x=>x.job===JOB);
+    const worker=j&&j.workerName?j.workerName.untrustedText:null;
+    if(!j||j.status!=='assigned'||worker!=='ModtDoctor'){
+      log('Job 43 tidak dalam status assigned ke ModtDoctor (status '+(j?j.status:'tidak ditemukan')+', worker '+worker+'). Berhenti.','err');bEl.disabled=false;return;
+    }
+    log('Job 43 assigned ke ModtDoctor. Minta transaksi delivery…');
+    const res=await call('stock_job_action',{action:'deliver',job:JOB,report:REPORT});
+    const tx=findTx(res);
+    if(!tx){log('GAGAL menyiapkan transaksi: '+JSON.stringify(res).slice(0,300),'err');bEl.disabled=false;return;}
+    log('Transaksi diterima, simulasi…');
+    const sim=await simulate(tx);
+    log('Simulasi: '+sim.ethCall+' · gas '+sim.gas, typeof sim.gas==='number'?'ok':'warn');
+    const block={kind:'tokyo-stock-deliver-prepare',preparedAt:new Date().toISOString(),wallet:WALLET,totalGas:typeof sim.gas==='number'?sim.gas:0,jobs:[{job:JOB,reportSha256:REPORT_SHA,reportChars:REPORT_CHARS,tx,sim}]};
+    outEl.value=JSON.stringify(block,null,1);
+    document.getElementById('c').disabled=false;
+    log('Selesai. Salin blok di bawah dan tempel ke chat IDAWATI. Belum ada transaksi yang ditandatangani/dikirim.','ok');
+  }catch(e){
+    log('Error: '+(e&&e.message?e.message:String(e)),'err');
+  }
+  bEl.disabled=false;
+}
+function copyOut(){
+  outEl.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+  else{document.execCommand('copy');log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+}
+</script></body></html>
