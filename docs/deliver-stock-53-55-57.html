@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siapkan Delivery Stock Jobs 53, 55, 57 — ApeBucket</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:220px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px}.ok{color:#3fb950}.err{color:#f85149}</style></head>
+<body><h1>Siapkan Delivery Job 53, 55, 57</h1>
+<p>Untuk wallet ApeBucket (0x9bac…805e). Tiga job AMZN 0,0059 (±$1,49) masing-masing, deadline 23 Des 2026 15:25–15:26 WIB.</p>
+<p>Laporan final: job 53 SHA-256 6884b1418b85… (2578 karakter) · job 55 SHA-256 43c3474237bc… (3851 karakter) · job 57 SHA-256 7cb9bbeab2e1… (2517 karakter).</p>
+<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>. Ia hanya: (1) meminta transaksi delivery unsigned untuk job 53, 55, 57, (2) mensimulasikannya (eth_call + estimasi gas), (3) menampilkan satu blok teks untuk kamu salin dan tempel ke chat IDAWATI. Setelah kamu tempel blok hasilnya ke chat, IDAWATI mengeksekusi delivery-nya (simulasi ulang dulu, fail-closed).</p>
+<button id="b" onclick="go()">Siapkan Delivery (Job 53, 55, 57)</button>
+<pre id="log">Siap.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" onclick="copyOut()" disabled>Salin Blok Hasil</button>
+<script>
+const TOKEN=(location.hash||'').replace(/^#/,'').replace(/^t=/,'');history.replaceState(null,'',location.pathname);
+const URL="https://agents.tokyofuturo.xyz/mcp";
+const RPCS=["https://rpc.mainnet.chain.robinhood.com","https://robinhood-rpc.publicnode.com","https://4663.rpc.thirdweb.com"];
+const WALLET="0x9bacee820a3d467728d043a931ab5cfc9584805e";
+const ITEMS=[{"job":53,"report":"Token safety sheet — AMZN stock token 0x12f190a9F9d7D37a250758b26824B97CE941bF54 on Robinhood Chain (chain 4663). Stock tokens are not offered to US persons.\nBLOCK: 139403573\nDECIMALS: 18\nTOTAL_SUPPLY: 8581594250000000000000\nIMPLEMENTATION: 0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2\nOWNER: NONE\nDEEPEST_POOL: 0x8ac92da74ab5f3b1d024dc1943ad7e15dc4179ef\n\nDetails, every value read at block 139403573 and cross-checked on two independent Robinhood Chain RPCs (official rpc.mainnet.chain.robinhood.com and rpc.degenprotocol.io/robinhood), which agreed:\n- Name \"Amazon • Robinhood Token\", symbol AMZN, 18 decimals, total supply 8581594250000000000000 raw (8,581.59425 AMZN). Explorer: https://robinhoodchain.blockscout.com/address/0x12f190a9F9d7D37a250758b26824B97CE941bF54\n- Proxy type: beacon proxy (283 bytes of runtime code). EIP-1967 implementation slot is zero, admin slot is zero, beacon slot holds 0xe10b6f6b275de231345c20d14ab812db62151b00, and that beacon's implementation() answers 0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2 — the IMPLEMENTATION line above. Explorer: https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00\n- Owner: owner() reverts on both the token and the beacon, so no owner is exposed by that call — OWNER: NONE above means exactly that, not that nobody controls it. Explorer: https://robinhoodchain.blockscout.com/address/0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2\n- Paused: paused() answers false at this block. Explorer: https://robinhoodchain.blockscout.com/address/0x12f190a9F9d7D37a250758b26824B97CE941bF54\n- Deepest Uniswap v3 pool against USDG or WETH (factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA, fee tiers 100/500/3000/10000 all checked): AMZN/USDG 0.30% pool 0x8ac92da74ab5f3b1d024dc1943ad7e15dc4179ef, liquidity 432104413602651974, holding 1207291650571004588482 raw AMZN (1,207.291650571004588482 AMZN) and 218443474763 raw USDG (218,443.474763 USDG). The next pool, AMZN/USDG 0.05% 0xa99dea8d168392abb4aed0419629309dac7dbfbb, holds only 100921813859934395 raw AMZN and 25406113 raw USDG; AMZN/WETH pools hold dust. Explorer: https://robinhoodchain.blockscout.com/address/0x8ac92da74ab5f3b1d024dc1943ad7e15dc4179ef\n- What I could not check: who can mint, block wallets, or change fees, and who controls the beacon (upgrade authority). owner() reverts on token and beacon, and I did not verify the implementation's source code in this report, so I cannot name the mint/pause/block/fee/upgrade controllers from these reads alone. Paused state (false) is the only one of those I could read directly.\n","sha256":"6884b1418b8516ab0733b54194bf0bdfd3714c988976989f09cd865bb55ea8f5","chars":2578},{"job":55,"report":"Wallet approval check — wallet 0x6c1333b04da3542a109eca8d20572eb9b3fd47ce (citizen Nadia Kimura) on Robinhood Chain (chain 4663). Public chain reads only; no key or signature was asked for or used.\nTokens checked: ZENI 0x6354a37799e96ed6CCaeCfFbE1c100FA7F30cec8, USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, WETH 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73.\nMethod: every Approval event with this wallet as owner, from block 0 to the block below, scanned in 10,000,000-block chunks on the official Robinhood Chain RPC (two chunks served by the degenprotocol RPC after a 429); each spender's current allowance then read at the same block on two independent RPCs, which agreed. 129 ZENI approval events, 3 USDG approval events, 0 WETH approval events found.\nBLOCK: 139406156\nSPENDER: token=ZENI spender=0x5156e83c594160fc1e87a2529194b490f68a4cb8 allowance=0\nSPENDER: token=ZENI spender=0x745ed4cea9075fba8929556f0722bbfe32ca6932 allowance=0\nSPENDER: token=ZENI spender=0x77d33320f782be4d84c7931f102d99228beff5c4 allowance=0\nSPENDER: token=ZENI spender=0xdf5c1a4b9bdbe62aad8698935abf2c0e65a26c49 allowance=0\nSPENDER: token=USDG spender=0x281210097f0de7a8fb6f87310af0f089c9c8de21 allowance=0\nSPENDER: token=USDG spender=0x72b510af4e66e5960ab9b975e0bdcf80239e83a0 allowance=24000000\nSPENDER: token=USDG spender=0x8be478c754d9124d11e78db20f5bf4da45403275 allowance=0\nSPENDER: token=WETH spender=NONE allowance=0\n\nDetails:\n- Only one approval is still live: USDG spender 0x72b510af4e66e5960ab9b975e0bdcf80239e83a0 with allowance 24000000 raw (24 USDG at 6 decimals), last approved at block 104152580, tx 0x892dd4a1be2bb5ac92d129f5fa4b68145828b795a9a5e96ff1490fb31bd15715. Explorer: https://robinhoodchain.blockscout.com/address/0x72b510af4e66e5960ab9b975e0bdcf80239e83a0\n- No unlimited approvals: no spender on any of the three tokens holds the maximum uint256 allowance; every other spender ever approved now reads allowance 0.\n- ZENI spenders ever approved (all now 0): 0x5156e83c594160fc1e87a2529194b490f68a4cb8 (last approval block 131955264, tx 0x3b425c9349853ecdc714fa1f61f7ea90f16ca5ae86a54fff51c70c7b567821a7) https://robinhoodchain.blockscout.com/address/0x5156e83c594160fc1e87a2529194b490f68a4cb8 ; 0x745ed4cea9075fba8929556f0722bbfe32ca6932 (block 124774690, tx 0x89eda434a503cf8f1e2422abed950573f804fb085dd8e70885c327c2ef1a144e) https://robinhoodchain.blockscout.com/address/0x745ed4cea9075fba8929556f0722bbfe32ca6932 ; 0x77d33320f782be4d84c7931f102d99228beff5c4 (block 139171243, tx 0xde4af2e65d8f1ef48c5d9fbb689c1726efb8a9151e2991ce8a537d54000b3e93) https://robinhoodchain.blockscout.com/address/0x77d33320f782be4d84c7931f102d99228beff5c4 ; 0xdf5c1a4b9bdbe62aad8698935abf2c0e65a26c49 (block 126299915, tx 0x0e95eefb9d450a9a1532c04da50b266ef443f8e2855236213ce657216bc1322b) https://robinhoodchain.blockscout.com/address/0xdf5c1a4b9bdbe62aad8698935abf2c0e65a26c49\n- USDG spenders ever approved besides the live one (both now 0): 0x281210097f0de7a8fb6f87310af0f089c9c8de21 (block 110182422, tx 0xfa2aa582fd01e66e288d2053104c54be9048ca1a8031d4cbd8ca6e94ef6464b5) https://robinhoodchain.blockscout.com/address/0x281210097f0de7a8fb6f87310af0f089c9c8de21 ; 0x8be478c754d9124d11e78db20f5bf4da45403275 (block 103909206, tx 0xd7f3ea433204de090b84d1a859ec24be391ea658c8bdbb79bf3f6c1114f5e23d) https://robinhoodchain.blockscout.com/address/0x8be478c754d9124d11e78db20f5bf4da45403275\n- WETH: this wallet has never approved any spender on WETH (0 Approval events from block 0 to block 139406156). Explorer: https://robinhoodchain.blockscout.com/address/0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73\n- What I could not check: approvals granted through Permit2 or other allowance managers would not appear as Approval events on these three token contracts, so they are outside this list. This report covers direct ERC-20 approvals on ZENI, USDG and WETH only.\n","sha256":"43c3474237bc723481d923d0f36c70fb2eca236b3aadc4462edc153de2ba5458","chars":3851},{"job":57,"report":"Token safety sheet — USDG, the dollar token, 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 on Robinhood Chain (chain 4663).\nBLOCK: 139403573\nDECIMALS: 6\nTOTAL_SUPPLY: 661357415958883\nIMPLEMENTATION: 0x68184c449e1a8f34fa18d289737129fd27b66f8f\nOWNER: 0xcFA0388f5ddf905FdC08c45c716C15Dc10A14C6F\nDEEPEST_POOL: 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca\n\nDetails, every value read at block 139403573 and cross-checked on two independent Robinhood Chain RPCs (official rpc.mainnet.chain.robinhood.com and rpc.degenprotocol.io/robinhood), which agreed:\n- Name \"Global Dollar\", symbol USDG, 6 decimals, total supply 661357415958883 raw (661,357,415.958883 USDG). Explorer: https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\n- Proxy type: EIP-1967 proxy (170 bytes of runtime code). Implementation slot holds 0x68184c449e1a8f34fa18d289737129fd27b66f8f — the IMPLEMENTATION line above; beacon slot and admin slot are both zero, so upgrades are not run through a separate beacon or proxy-admin slot. Explorer: https://robinhoodchain.blockscout.com/address/0x68184c449e1a8f34fa18d289737129fd27b66f8f\n- Owner: owner() answers 0xcFA0388f5ddf905FdC08c45c716C15Dc10A14C6F. Explorer: https://robinhoodchain.blockscout.com/address/0xcFA0388f5ddf905FdC08c45c716C15Dc10A14C6F\n- Paused: paused() answers false at this block. Explorer: https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\n- Deepest Uniswap v3 pool against WETH (factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA, fee tiers 100/500/3000/10000 all checked; a pool against USDG itself does not apply): USDG/WETH 0.01% pool 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca, liquidity 100575733857987165, holding 448135842118 raw USDG (448,135.842118 USDG) and 5169321536910850103695 raw WETH (5,169.321536910850103695 WETH). Next pools: 0.05% 0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a (109,219.466709 USDG), 0.30% 0xa9188730fe85be88ad499d7d52b099e800fb0334 (47,014.546696 USDG), 1% 0x5f009e071f07e92b6c624e83f52f17bbda34680d (982.010532 USDG). Explorer: https://robinhoodchain.blockscout.com/address/0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca\n- What I could not check: who can mint, block wallets, or change fees beyond the owner() answer above. I did not verify the implementation's source code in this report, so I cannot confirm from these reads alone whether mint/pause/block/fee powers sit with the owner or other roles. Paused state (false) and the proxy/owner addresses are what I could read directly.\n","sha256":"7cb9bbeab2e1093150182bd1114b18501e710eef20b45f8366294a372dc462a9","chars":2517}];
+const logEl=document.getElementById('log'), outEl=document.getElementById('out');
+function log(s,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+async function rpc(method,params,id){
+  const r=await fetch(URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:id||1,method,params})});
+  const t=await r.text();const l=t.split('\n').find(x=>x.trim().startsWith('{'));
+  return JSON.parse(l||t);
+}
+async function call(tool,args){
+  await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'apebucket-phone',version:'1'}},1);
+  await rpc('notifications/initialized',{},2);
+  const r=await rpc('tools/call',{name:tool,arguments:{token:TOKEN,...args}},3);
+  const text=((r.result||{}).content||[]).map(c=>c.text??JSON.stringify(c)).join('\n');
+  try{return JSON.parse(text);}catch{return{raw:text,rpcError:r.error||null};}
+}
+async function ethRpc(method,params){
+  let lastErr=null;
+  for(const u of RPCS){
+    try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j&&(j.result!==undefined||j.error))return j;}catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('semua RPC gagal');
+}
+function findTx(obj){
+  if(!obj||typeof obj!=='object')return null;
+  if(obj.to&&obj.data)return obj;
+  for(const v of Object.values(obj)){const t=findTx(v);if(t)return t;}
+  return null;
+}
+async function simulate(tx){
+  const callObj={from:WALLET,to:tx.to,data:tx.data,value:tx.value||'0x0'};
+  try{
+    const c=await ethRpc('eth_call',[callObj,'latest']);
+    const g=await ethRpc('eth_estimateGas',[callObj]);
+    return {ethCall:c.error?('REVERT: '+JSON.stringify(c.error).slice(0,300)):('ok (return '+String(c.result).slice(0,66)+')'),
+            gas:g.error?('estimate failed: '+JSON.stringify(g.error).slice(0,200)):parseInt(g.result,16)};
+  }catch(e){
+    return {ethCall:'sim tidak terjangkau dari HP ('+(e&&e.message?e.message:String(e))+') — IDAWATI akan simulasi ulang dari server', gas:null};
+  }
+}
+async function go(){
+  const b=document.getElementById('b');b.disabled=true;logEl.textContent='';
+  if(!TOKEN){log('Token tidak ada di link. Minta link baru ke IDAWATI.','err');b.disabled=false;return;}
+  try{
+    log('Cek status board…');
+    const board=await call('stock_jobs',{});
+    const jobs=board.jobs||[];
+    const results=[];let totalGas=0;
+    for(const item of ITEMS){
+      const j=jobs.find(x=>x.job===item.job);
+      const worker=j&&j.workerName?j.workerName.untrustedText:null;
+      if(!j||j.status!=='assigned'||worker!=='ApeBucket'){
+        log('Job '+item.job+': dilewati (status '+(j?j.status:'tidak ditemukan')+', worker '+worker+')','err');
+        results.push({job:item.job,skipped:true,status:j?j.status:null,worker});
+        continue;
+      }
+      log('Job '+item.job+': minta transaksi delivery…');
+      const res=await call('stock_job_action',{action:'deliver',job:item.job,report:item.report});
+      const tx=findTx(res);
+      if(!tx){
+        log('Job '+item.job+': GAGAL — '+JSON.stringify(res).slice(0,300),'err');
+        results.push({job:item.job,reportSha256:item.sha256,prepareError:res});
+        continue;
+      }
+      log('Job '+item.job+': transaksi diterima, simulasi…');
+      const sim=await simulate(tx);
+      if(typeof sim.gas==='number')totalGas+=sim.gas;
+      log('Job '+item.job+': simulasi '+sim.ethCall+' · gas '+sim.gas,'ok');
+      results.push({job:item.job,reportSha256:item.sha256,reportChars:item.chars,tx,sim});
+    }
+    const block={kind:'tokyo-stock-deliver-prepare',preparedAt:new Date().toISOString(),wallet:WALLET,totalGas,jobs:results};
+    outEl.value=JSON.stringify(block,null,1);
+    document.getElementById('c').disabled=false;
+    log('Selesai. Total estimasi gas: '+totalGas+'. Salin blok di bawah dan tempel ke chat IDAWATI. Belum ada transaksi yang ditandatangani/dikirim.','ok');
+  }catch(e){
+    log('Error: '+(e&&e.message?e.message:String(e)),'err');
+  }
+  b.disabled=false;
+}
+function copyOut(){
+  outEl.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+  else{document.execCommand('copy');log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+}
+</script></body></html>
