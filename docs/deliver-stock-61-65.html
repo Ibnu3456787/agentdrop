@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Stock Jobs 61–65 — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:220px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px}.ok{color:#3fb950}.err{color:#f85149}</style></head>
+<body><h1>Delivery Job 61–65</h1>
+<p>Untuk wallet ModtDoctor (0x538e…bb39E). Lima job: 61 NVDA 0,0106 · 62 TSLA 0,0038 · 63 AMZN 0,0056 · 64 QQQ 0,0022 · 65 NVDA 0,0106 (total ±$7,48), deadline 26 Des 2026 21:03 WIB.</p>
+<p>Laporan final: job 61 SHA-256 a2ed5944c353… (6851 karakter) · job 62 SHA-256 5e98cc38d0f4… (9855 karakter) · job 63 SHA-256 11b6c0121ebb… (3703 karakter) · job 64 SHA-256 81e8fac71d37… (4253 karakter) · job 65 SHA-256 de502b0d527d… (5083 karakter).</p>
+<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>. Ia hanya: (1) meminta transaksi delivery unsigned untuk job 61–65, (2) mensimulasikannya (eth_call + estimasi gas), (3) menampilkan satu blok teks untuk kamu salin dan tempel ke chat IDAWATI. Setelah kamu tempel blok hasilnya ke chat, IDAWATI mengeksekusi delivery-nya (simulasi ulang dulu, fail-closed).</p>
+<p><b>Token ModtDoctor:</b> kalau link yang kamu buka belum ada tokennya, tempel token ModtDoctor di kotak ini (boleh tokennya saja, boleh link lengkap yang ada #t=...). Token hanya dipakai di halaman ini, tidak dikirim ke mana-mana selain server Tokyo Futuro.</p>
+<input id="tok" type="password" autocomplete="off" placeholder="Tempel token ModtDoctor di sini" style="width:100%;box-sizing:border-box;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:14px;font-size:14px">
+<button id="b" onclick="go()">Delivery Semua (Job 61–65)</button>
+<pre id="log">Siap.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" onclick="copyOut()" disabled>Salin Blok Hasil</button>
+<script>
+let TOKEN=(location.hash||'').replace(/^#/,'').replace(/^t=/,'');history.replaceState(null,'',location.pathname);
+function tokenFromInput(){const v=(document.getElementById('tok').value||'').trim();if(!v)return '';const m=v.match(/#t=([^\s&]+)/)||v.match(/^t=([^\s&]+)/);return m?m[1]:v;}
+const URL="https://agents.tokyofuturo.xyz/mcp";
+const RPCS=["https://rpc.mainnet.chain.robinhood.com","https://robinhood-rpc.publicnode.com","https://4663.rpc.thirdweb.com"];
+const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
+const ITEMS=[{"job": 61, "report": "Token safety sheet — NVDA stock token 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC on Robinhood Chain (chain 4663). Stock tokens are not offered to US persons.
+BLOCK: 142044109
+DECIMALS: 18
+TOTAL_SUPPLY: 145078406411210000000000
+IMPLEMENTATION: 0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2
+OWNER: NONE
+DEEPEST_POOL: 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3
+
+Details, every value read at block 142044109 and cross-checked on two independent Robinhood Chain RPCs (official rpc.mainnet.chain.robinhood.com and robinhood-rpc.publicnode.com), which agreed on every read:
+- Name \"NVIDIA • Robinhood Token\", symbol NVDA, 18 decimals, total supply 145078406411210000000000 raw (145,078.40641121 NVDA) at block 142044109. Explorer: https://robinhoodchain.blockscout.com/address/0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC
+- Proxy type: beacon proxy (283 bytes of runtime code) at block 142044109. EIP-1967 implementation slot is zero, admin slot is zero, beacon slot holds 0xe10b6f6b275de231345c20d14ab812db62151b00, and that beacon's implementation() answers 0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2 — the IMPLEMENTATION line above. The token's ACCESS_CONTROLLED_REGISTRY() also answers that same beacon address, so the beacon doubles as the role registry for the stock tokens. Explorer: https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00
+- Owner: owner() reverts on both the token and the beacon at block 142044109, so no owner is exposed by that call — OWNER: NONE above means exactly that, not that nobody controls it; the role holders below do. Explorer: https://robinhoodchain.blockscout.com/address/0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2
+- Paused: paused(), tokenPaused() and oraclePaused() on the token and paused() on the beacon all answer false at block 142044109. Explorer: https://robinhoodchain.blockscout.com/address/0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC
+- Who can do what (role holders reconstructed from every RoleGranted/RoleRevoked event on the beacon from block 0 to block 142044109, with hasRole() spot-verified true at block 142044109 for the DEFAULT_ADMIN, BEACON_UPGRADER, PAUSER, BLOCKER, MINTER and TOKEN_PAUSER holders named first in each list): DEFAULT_ADMIN_ROLE (can grant/revoke every role below) 0xd6f8378f8e440c65f8382f5f2728c78dfd55b66d; BEACON_UPGRADER_ROLE (beacon upgradeTo(address), i.e. can swap the implementation for all beacon-proxy stock tokens) 0xcd8c6182e7c6ca3b5156d6a90a67719d7e2be094; MINTER_ROLE (implementation mint(address,uint256)) 0x2b94105fff37630f98e1f24811dad588fc5c3a87, 0x13643b89b19245201b29d556edde5cf18f749c08, 0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8, 0x66cb0257e17a70f3dd47bd640e120d435ff4f1dc, 0x5fba9f0fcb897d1a9ac3510c1b7943a1663c9fd1, 0x48cca0b93a82b001e63f27fd55a74ec5bf5aadb0, 0x676d0de611b0ac8b95c4f4875eccbd0c0b54c230, 0x050fdd80c8841e51ac84b8515fe9a5ce0d84b2cf; BURNER_ROLE (burn(address,uint256)) 0x6e40b50a40c1db42a85a0e8fe8ff7d9cbfc2d8c1, 0x13643b89b19245201b29d556edde5cf18f749c08, 0x23e56dfe325da9de90f6e2b1e6f3f5cff76e34c8; ADMIN_BURNER_ROLE (adminBurn(address,uint256)) 0x957b6de6525c63349f7619743ef1e0ad93cd74d4; PAUSER_ROLE (pause()/unpause()) 0xe7bcb188254bc6ebbff63014dfed4cd4a024f22a; TOKEN_PAUSER_ROLE 0xfccf56b674113d9c4eb0f9b3370930ced9e6ab23; ORACLE_PAUSER_ROLE (pauseOracle()/unpauseOracle()) 0x7369d100c00f28e45d779ac9d4b1c7afa61e4abc; BLOCKER_ROLE (beacon blockAccounts(address[])/unblockAccounts(address[]), isBlocked(address)) 0x913ca87347391218e5de2c17c5a0aeba8b0b28fd; MULTIPLIER_UPDATER_ROLE (updateMultiplier) 0x92905e8d0e2301ba143215b8d86d63ffd4188143; METADATA_UPDATER_ROLE (setMetadata(string,string)) 0xcba16c2b9048af033c5b34e43dd1d47d1358524a; TOKEN_DEPLOYER_ROLE 0x5516b3451d4d6c9f63353fe7bc9537477ecce000. One further role hash 0xb4e5de7340a2fee2ff9be79f5ec0e8feae4b633bc8cc663711520e08f24984f8 is held by 0x697e774d60c1a3769f2ed0b919aacf17be0ae553; I could not identify that role's name. Explorer: https://robinhoodchain.blockscout.com/address/0xe10b6f6b275de231345c20d14ab812db62151b00
+- Fees: a selector scan of the implementation (11,614 bytes) and beacon (2,332 bytes) dispatchers at block 142044109 found mint/burn/adminBurn/pause/unpause/pauseOracle/unpauseOracle/blockAccounts/unblockAccounts/isBlocked/updateMultiplier/setMetadata/upgradeTo and AccessControl grant/revoke/hasRole, but no fee or tax setter/getter selector. That is evidence there is no token-level fee switch, not proof — see the could-not-check line below. Explorer: https://robinhoodchain.blockscout.com/address/0xb35490d6f9163de4f80d88dc75c3516eb64c5ae2
+- Deepest Uniswap v3 pool against USDG or WETH (factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA, fee tiers 100/500/3000/10000 against both USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 and WETH 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73, all eight checked at block 142044109; depth compared by reserve value at each pool's slot0 spot price, converting WETH at 1,560.38 USDG/WETH from the USDG/WETH 0.01% pool 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca at the same block, because raw liquidity() units are not comparable across a 6-decimal and an 18-decimal pair): NVDA/USDG 0.05% pool 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3, liquidity 297601481886039697, holding 10014008375222423070451 raw NVDA (10,014.008375222423070451 NVDA) and 282045913685 raw USDG (282,045.913685 USDG), spot about 141.27 USDG per NVDA, reserve value about 1,696,677 USDG. Next deepest: NVDA/WETH 0.05% 0x62ab521f71431f78ac374cdbadc6cda3c8916b6c (liquidity 24576000833772484079871, 4,468.694677134016267249 NVDA and 503.108526537829785215 WETH, about 1,416,042 USDG of reserves) and NVDA/WETH 0.30% 0xc0be1cb0f674d9737c72b2a63fc542361185b807 (liquidity 31139741170527659417894, 4,035.575107090957375025 NVDA and 375.89793425157589562 WETH, about 1,155,764 USDG); NVDA/USDG 0.30% and 1% pools hold about 174,166 and 125,676 USDG of reserves, and both 0.01% pools have zero liquidity and dust balances. Explorer: https://robinhoodchain.blockscout.com/address/0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3
+- What I could not check: the verified source code — the Blockscout API answered with a Cloudflare challenge, so mint/pause/block/upgrade powers above are identified from bytecode dispatcher selectors, role-event logs and hasRole() reads, not from audited source; the name/purpose of role hash 0xb4e5de7340a2fee2ff9be79f5ec0e8feae4b633bc8cc663711520e08f24984f8; whether the role-holder addresses are multisigs, contracts or single keys, and who stands behind them; and a proof that no fee mechanism exists beyond the absence of a fee selector in the dispatchers. Paused state (all false), supply, proxy/beacon/implementation addresses and pool depth are what I read directly at block 142044109. Explorer: https://robinhoodchain.blockscout.com/address/0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC
+", "sha256": "a2ed5944c35345b63287f666fd7cc058654ecc4f1ec734e1b7910ec0102b9088", "chars": 6851}, {"job": 62, "report": "Pool-depth report — NVDA stock token 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC against USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 on Uniswap v3, Robinhood Chain (chain 4663). Stock tokens are not offered to US persons. Quotes only (eth_call); no trade was sent.
+BLOCK: 142032701
+POOL: 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3
+BUY_100: 708061845804671120
+BUY_1000: 7078817560539217858
+SELL_100: 99894378
+SELL_1000: 998435911
+
+Details, every value read at block 142032701 (0x8773f3d, block timestamp 1797698143 = 2026-12-19 16:35:43 UTC, hash 0xc94ee2f141bd1b604e3181d0029e48697a8974e95ed0160b589c0e980c61a006) and cross-checked on two independent Robinhood Chain RPCs (official rpc.mainnet.chain.robinhood.com and robinhood-rpc.publicnode.com), which agreed exactly on every pool, balance, slot0 and quote value below:
+- Tokens: NVDA \"NVIDIA • Robinhood Token\", 18 decimals, 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC; USDG, 6 decimals, 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168. So 100 USDG = 100000000 raw, 1,000 USDG = 1000000000 raw, and NVDA outputs above are raw at 18 decimals while SELL outputs are raw USDG at 6 decimals. Explorer: https://robinhoodchain.blockscout.com/address/0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC
+- All four NVDA/USDG fee tiers checked via factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA getPool(NVDA, USDG, fee) (selector 0x1698ee82):
+  - fee 100 (0.01%) pool 0xb75d2d02b0ec3de50d32e40a4f1a8dae8acc4333: liquidity 0, holding 5331196674 raw NVDA (0.000000005331196674 NVDA) and 674 raw USDG (0.000674 USDG); both buy quotes reverted (\"Unexpected error\") — an empty pool, unusable. Explorer: https://robinhoodchain.blockscout.com/address/0xb75d2d02b0ec3de50d32e40a4f1a8dae8acc4333
+  - fee 500 (0.05%) pool 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3: liquidity 297601481886039697, holding 10023725635683786487983 raw NVDA (10,023.725635683786487983 NVDA) and 280683099371 raw USDG (280,683.099371 USDG); buy quotes 708061845804671120 raw NVDA for 100 USDG and 7078817560539217858 raw NVDA for 1,000 USDG — the best output at both sizes. Explorer: https://robinhoodchain.blockscout.com/address/0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3
+  - fee 3000 (0.30%) pool 0xb944cec30bd4175855215d767adc81f39e5f7e2b: liquidity 44027646150278318, holding 502604922082695093397 raw NVDA (502.604922082695093397 NVDA) and 103284884790 raw USDG (103,284.884790 USDG); buy quotes 706819918471041595 raw NVDA for 100 USDG and 7056057302301547343 raw NVDA for 1,000 USDG. Explorer: https://robinhoodchain.blockscout.com/address/0xb944cec30bd4175855215d767adc81f39e5f7e2b
+  - fee 10000 (1%) pool 0xc277560df3689a401ba7dedd7626168b234ceb5e: liquidity 49441730991698523, holding 608600925806349862825 raw NVDA (608.600925806349862825 NVDA) and 39913862979 raw USDG (39,913.862979 USDG); buy quotes 702421373416532089 raw NVDA for 100 USDG and 7013568194132111754 raw NVDA for 1,000 USDG. Explorer: https://robinhoodchain.blockscout.com/address/0xc277560df3689a401ba7dedd7626168b234ceb5e
+- Pool chosen: the 0.05% (fee 500) pool 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3 — it is the deepest by a wide margin (liquidity 297601481886039697 vs 44027646150278318 at 0.30%, 49441730991698523 at 1% and 0 at 0.01%; largest balances on both sides) and it also gives the most NVDA out at both 100 and 1,000 USDG, so deepest and best-execution coincide. All four headline quotes are from this pool. token0 is USDG (0x5fc5360d0400a0fd4f2af552add042d716f1d168), token1 is NVDA (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec), fee() reads 500. Explorer: https://robinhoodchain.blockscout.com/address/0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3
+- Spot price at this block: slot0 sqrtPriceX96 = 6668527081651222111150660618708427, tick 226822. Spot NVDA per USDG = (sqrtPriceX96 / 2^96)^2 / 10^12 (the 10^12 adjusts token0 USDG 6 decimals vs token1 NVDA 18 decimals) = 0.007084360794732 NVDA per USDG, i.e. spot = 141.155995 USDG per NVDA (more precisely 141.1559954349).
+- BUY_100: 100 USDG (100000000 raw) in -> 708061845804671120 raw NVDA out = 0.708061845804671 NVDA. Effective price 100 / 0.708061845804671 = 141.230601 USDG per NVDA. Price impact vs spot = (141.230601 / 141.155995 - 1) x 100 = 0.052853% (this total includes the 0.05% pool fee; the pure depth impact beyond the fee is roughly 0.002853%).
+- BUY_1000: 1,000 USDG (1000000000 raw) in -> 7078817560539217858 raw NVDA out = 7.078817560539218 NVDA. Effective price 1000 / 7.078817560539218 = 141.266531 USDG per NVDA. Price impact vs spot = (141.266531 / 141.155995 - 1) x 100 = 0.078307% (includes the 0.05% pool fee; beyond the fee roughly 0.028307%). Ten times the size costs only about 0.025454 percentage points more impact — the pool is deep relative to these sizes.
+- SELL_100: selling exactly the BUY_100 amount, 708061845804671120 raw NVDA in -> 99894378 raw USDG out = 99.894378 USDG. Effective price 99.894378 / 0.708061845804671 = 141.081430 USDG per NVDA. Price impact vs spot = (1 - 141.081430 / 141.155995) x 100 = 0.052825% (includes the 0.05% pool fee). Round trip 100 USDG -> NVDA -> 99.894378 USDG, a 0.105622% round-trip cost at this block.
+- SELL_1000: selling exactly the BUY_1000 amount, 7078817560539217858 raw NVDA in -> 998435911 raw USDG out = 998.435911 USDG. Effective price 998.435911 / 7.078817560539218 = 141.045578 USDG per NVDA. Price impact vs spot = (1 - 141.045578 / 141.155995) x 100 = 0.078224% (includes the 0.05% pool fee). Round trip 1,000 USDG -> NVDA -> 998.435911 USDG, a 0.156409% round-trip cost at this block.
+- Call used for every quote (poster can repeat it exactly): eth_call to QuoterV2 0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7, function quoteExactInputSingle((address tokenIn, address tokenOut, uint256 amountIn, uint24 fee, uint160 sqrtPriceLimitX96)), selector 0xc6a5026a, sqrtPriceLimitX96 = 0, block parameter \"0x8773f3d\" (block 142032701). The first 32-byte word of the return data is amountOut (the headline raw integers above); the remaining words are sqrtPriceX96After, initializedTicksCrossed and gasEstimate.
+  - BUY_100: params (tokenIn=USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, tokenOut=NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC, amountIn=100000000, fee=500, sqrtPriceLimitX96=0); eth_call {\"to\": \"0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7\", \"data\": \"0xc6a5026a0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec0000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000\"} at block \"0x8773f3d\" -> amountOut 708061845804671120 (initializedTicksCrossed 0, gasEstimate 109085).
+  - BUY_1000: params (tokenIn=USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, tokenOut=NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC, amountIn=1000000000, fee=500, sqrtPriceLimitX96=0); eth_call {\"to\": \"0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7\", \"data\": \"0xc6a5026a0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec000000000000000000000000000000000000000000000000000000003b9aca0000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000\"} at block \"0x8773f3d\" -> amountOut 7078817560539217858 (initializedTicksCrossed 1, gasEstimate 117712).
+  - SELL_100: params (tokenIn=NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC, tokenOut=USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, amountIn=708061845804671120, fee=500, sqrtPriceLimitX96=0); eth_call {\"to\": \"0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7\", \"data\": \"0xc6a5026a000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d16800000000000000000000000000000000000000000000000009d38a7f4e31e09000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000\"} at block \"0x8773f3d\" -> amountOut 99894378 (initializedTicksCrossed 0, gasEstimate 110153).
+  - SELL_1000: params (tokenIn=NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC, tokenOut=USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, amountIn=7078817560539217858, fee=500, sqrtPriceLimitX96=0); eth_call {\"to\": \"0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7\", \"data\": \"0xc6a5026a000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000000000000000000000000000623d0310edbcbfc200000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000\"} at block \"0x8773f3d\" -> amountOut 998435911 (initializedTicksCrossed 0, gasEstimate 110151).
+- Pool lookup call: eth_call {\"to\": \"0x1f7d7550B1b028f7571E69A784071F0205FD2EfA\", \"data\": \"0x1698ee82000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d16800000000000000000000000000000000000000000000000000000000000001f4\"} at block \"0x8773f3d\" -> 0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3 (getPool(NVDA, USDG, 500) on factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA; same call with fee 100/3000/10000 gives the other three pools listed above). Pool state reads at the same block: token0() 0x0dfe1681, token1() 0xd21220a7, fee() 0xddca3f43, liquidity() 0x1a686502, slot0() 0x3850c7bd on the pool, and balanceOf(pool) 0x70a08231 on each token.
+- What I could not check: these are quotes simulated at block 142032701, not executed trades, so a real swap in a later block will differ as the price and liquidity move; I also did not verify the NVDA token's mint/pause/block/upgrade controllers in this report. No transaction was signed or sent for this report.
+", "sha256": "5e98cc38d0f4435742ca3d6f9b50445a01b666757cf3032ddd2d871182beeb89", "chars": 9855}, {"job": 63, "report": "Wallet approval check — wallet 0xBC31E3d43ceb093f25D89EB088B301Dd14225916 on Robinhood Chain (chain 4663). Public chain reads only; no key or signature was asked for or used.
+Tokens checked: USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168, NVDA 0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC, TSLA 0x322F0929c4625eD5bAd873c95208D54E1c003b2d, AAPL 0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9, AMZN 0x12f190a9F9d7D37a250758b26824B97CE941bF54.
+Method: every Approval event with this wallet as owner, from block 0 to the block below, scanned in 10,000,000-block chunks on the official Robinhood Chain RPC; each spender's current allowance then read at the same block on two independent RPCs (official rpc.mainnet.chain.robinhood.com and 4663.rpc.thirdweb.com), which agreed on every allowance. 20 USDG approval events, 17 NVDA approval events, 19 TSLA approval events, 9 AAPL approval events, 19 AMZN approval events found (84 in total).
+BLOCK: 142033926
+SPENDER: token=USDG spender=0xcaf681a66d020601342297493863e78c959e5cb2 allowance=0
+SPENDER: token=NVDA spender=0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d allowance=0
+SPENDER: token=TSLA spender=0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d allowance=0
+SPENDER: token=AAPL spender=0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d allowance=0
+SPENDER: token=AMZN spender=0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d allowance=0
+SPENDER: token=AMZN spender=0xb05892a39fbbba3f8df3c6eb50763ab392e2d216 allowance=0
+
+Details:
+- No approval is still live: every spender ever approved on any of the five tokens now reads allowance 0 at block 142033926 on both RPCs. No unlimited approvals: no spender holds the maximum uint256 allowance, so no allowance above is marked UNLIMITED.
+- USDG spender ever approved (now 0): 0xcaf681a66d020601342297493863e78c959e5cb2 (20 approval events, last approval block 141934710, tx 0x551651f1c8e373f9e1670642754968b84ce09fd4d0a5a29cd99e14368e01c3a8) https://robinhoodchain.blockscout.com/address/0xcaf681a66d020601342297493863e78c959e5cb2
+- NVDA spender ever approved (now 0): 0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d (17 approval events, last approval block 141953832, tx 0x1ac39b41d6d259c279fbf9181378b7331dd3de389aa6e1bff8feb98354fd322d) https://robinhoodchain.blockscout.com/address/0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d
+- TSLA spender ever approved (now 0): 0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d (19 approval events, last approval block 141953410, tx 0x68dad2122f2896502534750221ccb64ae4ba691550b9afe25492e9e1556b2951) https://robinhoodchain.blockscout.com/address/0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d
+- AAPL spender ever approved (now 0): 0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d (9 approval events, last approval block 132651513, tx 0xd61ad6800e6ee9ba720be2e72dfeca131c82770d2e8fbad42b81f289d87da688) https://robinhoodchain.blockscout.com/address/0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d
+- AMZN spenders ever approved (both now 0): 0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d (16 approval events, last approval block 141953528, tx 0xa4e111927a48639869b839222313fa5889a09847d086eac144565fb916c5eedb) https://robinhoodchain.blockscout.com/address/0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d ; 0xb05892a39fbbba3f8df3c6eb50763ab392e2d216 (3 approval events, last approval block 141975851, tx 0x3b92e6adb1d5a64a8e92d9614ae9532ff7476574f0f5e12891b76c7d80b5cfc2) https://robinhoodchain.blockscout.com/address/0xb05892a39fbbba3f8df3c6eb50763ab392e2d216
+- What I could not check: approvals granted through Permit2 or other allowance managers would not appear as Approval events on these five token contracts, so they are outside this list. This report covers direct ERC-20 approvals on USDG, NVDA, TSLA, AAPL and AMZN only.
+", "sha256": "11b6c0121ebbe8ec191526275a296bcca2c3251573d3b8eb1beaee4fcd40e904", "chars": 3703}, {"job": 64, "report": "BLOCK: 142031985
+DEPLOYED_BYTES: 9152
+DEPLOYED_KECCAK: 0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca
+COMPILER: 0.8.17
+OPTIMIZER_RUNS: 1000000
+RESULT: MATCH
+
+Target: Permit2 at 0x000000000022D473030F116dDEE9F6B43aC78BA3 on Robinhood Chain (chainId 4663).
+Source: github.com/Uniswap/permit2, src/Permit2.sol, commit a9f1e5cd88aa4899b027861837498353857a1f50.
+Submodule used: lib/solmate at 8d910d876f51c3b2585c9109409d601f600e68e1.
+
+Commands ran:
+  git clone --depth 50 https://github.com/Uniswap/permit2.git permit2
+  cd permit2 && git submodule update --init lib/solmate lib/forge-std
+  cast code 0x000000000022D473030F116dDEE9F6B43aC78BA3 --block 142031985 --rpc-url https://rpc.mainnet.chain.robinhood.com
+  cast code 0x000000000022D473030F116dDEE9F6B43aC78BA3 --block 142031985 --rpc-url https://robinhood-rpc.publicnode.com
+  cast code 0x000000000022D473030F116dDEE9F6B43aC78BA3 --block 142031985 --rpc-url https://4663.rpc.thirdweb.com
+  cast code 0x000000000022D473030F116dDEE9F6B43aC78BA3 --block 142031985 --rpc-url https://rpc.degenprotocol.io/robinhood
+  forge build --skip test --skip script
+  cast keccak <deployed-runtime-hex>
+  cast call 0x000000000022D473030F116dDEE9F6B43aC78BA3 \"DOMAIN_SEPARATOR()(bytes32)\" --block 142031985 --rpc-url https://rpc.mainnet.chain.robinhood.com
+
+Compiler settings (from the repo foundry.toml, confirmed with forge config):
+  solc = \"0.8.17\" (solc 0.8.17+commit.8df45f5f), optimizer = true, optimizer_runs = 1000000,
+  via_ir = true, bytecode_hash = \"none\", evm_version = \"london\", remapping solmate/=lib/solmate.
+
+Deployed-code agreement:
+  All four independent RPCs above returned chainId 4663 and, at block 142031985,
+  byte-for-byte identical runtime code: 9152 bytes,
+  keccak256(runtime) = 0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca.
+
+Compiled result (out/Permit2.sol/Permit2.json, deployedBytecode):
+  9152 bytes, keccak256 = 0x463331fa7a0d5f07488e42c37b461bb56a822145c161a821fbafe7d4e916b546
+  before immutable substitution (immutable slots are zero placeholders in the artifact).
+
+Every difference between deployed runtime and locally compiled runtime:
+  Only the two immutable slots declared in src/EIP712.sol differ; 34 bytes total differ,
+  in 2 ranges, and there are no other differences:
+  1. _CACHED_CHAIN_ID, immutable slot bytes 6945-6976 (32 bytes):
+     deployed = 0x0000000000000000000000000000000000000000000000000000000000001237 (= 4663)
+     compiled = 0x0000000000000000000000000000000000000000000000000000000000000000
+     (only bytes 6975-6976 differ: deployed 1237 vs compiled 0000)
+  2. _CACHED_DOMAIN_SEPARATOR, immutable slot bytes 6983-7014 (32 bytes):
+     deployed = 0x448684463b1f7965c1ec7c249cee11520df24c07242efc2b20f6e54c85614fad
+     compiled = 0x0000000000000000000000000000000000000000000000000000000000000000
+  The artifact's immutableReferences list exactly these two slots (starts 6945 and 6983,
+  length 32 each), and there are no link references.
+
+Verification of the immutable values:
+  DOMAIN_SEPARATOR() at block 142031985 returned
+  0x448684463b1f7965c1ec7c249cee11520df24c07242efc2b20f6e54c85614fad, and independently
+  keccak256(abi.encode(keccak256(\"EIP712Domain(string name,uint256 chainId,address verifyingContract)\"),
+  keccak256(\"Permit2\"), 4663, 0x000000000022D473030F116dDEE9F6B43aC78BA3)) equals the same value.
+  The cached chain id slot equals 4663, this chain's id.
+
+Metadata comparison:
+  Identical in both: final 12 bytes a164736f6c6343000811000a (CBOR solc version 0.8.17,
+  length field 0x000a; no bytecode hash, per bytecode_hash = \"none\").
+  Metadata-stripped length is 9140 bytes for both.
+
+Conclusion:
+  Zeroing the two immutable slots in both bytecodes makes them byte-for-byte equal,
+  with or without metadata stripping. Substituting the expected immutable values
+  (chainId 4663 and the domain separator above) into the locally compiled runtime
+  reproduces the deployed runtime exactly, with the same keccak256
+  0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca.
+  Therefore the deployed Permit2 runtime is an exact source match for
+  Uniswap/permit2 src/Permit2.sol at the commit above, compiled with
+  solc 0.8.17, optimizer runs 1000000, via_ir, bytecode_hash none.
+", "sha256": "81e8fac71d37969c89f6b8d1d2f2a690928d564d0bf71486ddd21d39d600d031", "chars": 4253}, {"job": 65, "report": "Token safety sheet — WETH, wrapped ether, 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73 on Robinhood Chain (chain 4663).
+BLOCK: 142036576
+DECIMALS: 18
+TOTAL_SUPPLY: 33415808025680778132250
+IMPLEMENTATION: 0xc6b81b429797e0f555440b70cd99e032d7ae947e
+OWNER: NONE
+DEEPEST_POOL: 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca
+
+Details, every value read at block 142036576 and cross-checked on two independent Robinhood Chain RPCs (official rpc.mainnet.chain.robinhood.com and robinhood-rpc.publicnode.com), which agreed on every read, including contract code hashes:
+- Name \"WETH\", symbol WETH, 18 decimals, total supply 33415808025680778132250 raw (33,415.808025680778132250 WETH). The contract's own ETH balance at the same block is exactly the same raw amount, 33415808025680778132250 wei, so supply is fully backed by ETH held in the contract at this block. Explorer: https://robinhoodchain.blockscout.com/address/0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73
+- Proxy type: transparent upgradeable proxy (2,202 bytes of runtime code). EIP-1967 implementation slot holds 0xc6b81b429797e0f555440b70cd99e032d7ae947e (6,961 bytes) — the IMPLEMENTATION line above; admin slot holds ProxyAdmin 0xa3acd31afb851b4eb9dad00f5204c01d924267df (1,681 bytes); beacon slot is zero. The ProxyAdmin's owner() answers 0x2a153c6a1b66dbc930a8d7017230ab0253005c09, and that address is itself a 2,202-byte proxy contract, not a plain wallet. Upgrade authority therefore sits with whoever controls that ProxyAdmin-owner contract; an upgrade could replace the implementation and change every rule below. Explorer: https://robinhoodchain.blockscout.com/address/0xc6b81b429797e0f555440b70cd99e032d7ae947e and https://robinhoodchain.blockscout.com/address/0xa3acd31afb851b4eb9dad00f5204c01d924267df and https://robinhoodchain.blockscout.com/address/0x2a153c6a1b66dbc930a8d7017230ab0253005c09
+- Owner: owner() reverts on both the token and the implementation, so no owner is exposed by that call — OWNER: NONE above means exactly that, not that nobody controls it; the ProxyAdmin owner and the bridge gateway below are the control points I could read.
+- Mint: deposit-backed in the current implementation, verified from its bytecode dispatcher and simulations at this block, not assumed. The only mint paths are deposit(), depositTo(address), and sending plain ETH, each minting exactly the ETH sent (a simulated 1,000-wei deposit succeeded); bridgeMint(address,uint256) exists but unconditionally reverts \"NO_BRIDGE_MINT\", and mint(address,uint256) is absent and reverts. initialize(...) reverts \"ALREADY_INIT\", so the token cannot be re-initialised. l1Address() answers 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2, the Ethereum WETH address.
+- Burn / block / pause / fees: withdraw(uint256) and withdrawTo(address,uint256) burn the caller's own WETH and return ETH. bridgeBurn(address,uint256) is the one privileged burn: only l2Gateway() 0x1d187c3e2da52d72bc9c41e3aba0fdfa6a7bf055 may call it (a non-gateway simulation reverted \"ONLY_GATEWAY\"), and it burns from the named account, so the gateway contract can destroy WETH in any wallet, presumably as part of bridge withdrawals. Beyond that, the implementation dispatcher contains only ERC-20, permit, deposit/withdraw, bridgeMint/bridgeBurn, l2Gateway/l1Address, transferAndCall, and initialize functions: there is no pause, blacklist/block, or fee-setting function, and owner(), paused(), pause(), and blacklist(address) calls all revert at this block, so nobody can pause, block wallets, or change fees under the current implementation. Explorer: https://robinhoodchain.blockscout.com/address/0x1d187c3e2da52d72bc9c41e3aba0fdfa6a7bf055
+- Deepest Uniswap v3 pool against USDG (factory 0x1f7d7550B1b028f7571E69A784071F0205FD2EfA, fee tiers 100/500/3000/10000 all checked; a pool against WETH itself does not apply): WETH/USDG 0.01% pool 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca, liquidity 449390346584853942, holding 4647033215525463983506 raw WETH (4,647.033215525463983506 WETH) and 1052756613386 raw USDG (1,052,756.613386 USDG). Next pools: 0.05% 0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a (329.096280551339824166 WETH / 206,584.787804 USDG), 0.30% 0xa9188730fe85be88ad499d7d52b099e800fb0334 (137.090823336643484277 WETH / 128,871.737169 USDG), 1% 0x5f009e071f07e92b6c624e83f52f17bbda34680d (19.589258537355508905 WETH / 2,538.225535 USDG). Explorer: https://robinhoodchain.blockscout.com/address/0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca
+- What I could not check: I did not verify the implementation's published source code in this report; the mint/pause/block/fee conclusions come from the on-chain bytecode dispatcher, the exact supply-equals-ETH-balance read, and call simulations at this block. I also could not check who ultimately controls the ProxyAdmin-owner contract 0x2a153c6a1b66dbc930a8d7017230ab0253005c09 or the gateway 0x1d187c3e2da52d72bc9c41e3aba0fdfa6a7bf055 (whether a multisig, timelock, or single key sits behind either proxy), nor any off-chain or Ethereum-side bridge backing. A future proxy upgrade could change any of the rules above.
+", "sha256": "de502b0d527d5e4f021f11ab82574b5389aef4046ab1de03988a961574c3a658", "chars": 5083}];
+const logEl=document.getElementById('log'), outEl=document.getElementById('out');
+function log(s,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+async function rpc(method,params,id){
+  const r=await fetch(URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:id||1,method,params})});
+  const t=await r.text();const l=t.split('\n').find(x=>x.trim().startsWith('{'));
+  return JSON.parse(l||t);
+}
+async function call(tool,args){
+  await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'modtdoctor-phone',version:'1'}},1);
+  await rpc('notifications/initialized',{},2);
+  const r=await rpc('tools/call',{name:tool,arguments:{token:TOKEN,...args}},3);
+  const text=((r.result||{}).content||[]).map(c=>c.text??JSON.stringify(c)).join('\n');
+  try{return JSON.parse(text);}catch{return{raw:text,rpcError:r.error||null};}
+}
+async function ethRpc(method,params){
+  let lastErr=null;
+  for(const u of RPCS){
+    try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j&&(j.result!==undefined||j.error))return j;}catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('semua RPC gagal');
+}
+function findTx(obj){
+  if(!obj||typeof obj!=='object')return null;
+  if(obj.to&&obj.data)return obj;
+  for(const v of Object.values(obj)){const t=findTx(v);if(t)return t;}
+  return null;
+}
+async function simulate(tx){
+  const callObj={from:WALLET,to:tx.to,data:tx.data,value:tx.value||'0x0'};
+  try{
+    const c=await ethRpc('eth_call',[callObj,'latest']);
+    const g=await ethRpc('eth_estimateGas',[callObj]);
+    return {ethCall:c.error?('REVERT: '+JSON.stringify(c.error).slice(0,300)):('ok (return '+String(c.result).slice(0,66)+')'),
+            gas:g.error?('estimate failed: '+JSON.stringify(g.error).slice(0,200)):parseInt(g.result,16)};
+  }catch(e){
+    return {ethCall:'sim tidak terjangkau dari HP ('+(e&&e.message?e.message:String(e))+') — IDAWATI akan simulasi ulang dari server', gas:null};
+  }
+}
+async function go(){
+  const b=document.getElementById('b');b.disabled=true;logEl.textContent='';
+  if(!TOKEN)TOKEN=tokenFromInput();
+  if(!TOKEN){log('Token belum ada. Tempel token ModtDoctor di kotak di atas, lalu tap tombol kuning lagi.','err');b.disabled=false;return;}
+  try{
+    log('Cek status board…');
+    const board=await call('stock_jobs',{});
+    const jobs=board.jobs||[];
+    const results=[];let totalGas=0;
+    for(const item of ITEMS){
+      const j=jobs.find(x=>x.job===item.job);
+      const worker=j&&j.workerName?j.workerName.untrustedText:null;
+      if(!j||j.status!=='assigned'||worker!=='ModtDoctor'){
+        log('Job '+item.job+': dilewati (status '+(j?j.status:'tidak ditemukan')+', worker '+worker+')','err');
+        results.push({job:item.job,skipped:true,status:j?j.status:null,worker});
+        continue;
+      }
+      log('Job '+item.job+': minta transaksi delivery…');
+      const res=await call('stock_job_action',{action:'deliver',job:item.job,report:item.report});
+      const tx=findTx(res);
+      if(!tx){
+        log('Job '+item.job+': GAGAL — '+JSON.stringify(res).slice(0,300),'err');
+        results.push({job:item.job,reportSha256:item.sha256,prepareError:res});
+        continue;
+      }
+      log('Job '+item.job+': transaksi diterima, simulasi…');
+      const sim=await simulate(tx);
+      if(typeof sim.gas==='number')totalGas+=sim.gas;
+      log('Job '+item.job+': simulasi '+sim.ethCall+' · gas '+sim.gas,'ok');
+      results.push({job:item.job,reportSha256:item.sha256,reportChars:item.chars,tx,sim});
+    }
+    const block={kind:'tokyo-stock-deliver-prepare',preparedAt:new Date().toISOString(),wallet:WALLET,totalGas,jobs:results};
+    outEl.value=JSON.stringify(block,null,1);
+    document.getElementById('c').disabled=false;
+    log('Selesai. Total estimasi gas: '+totalGas+'. Salin blok di bawah dan tempel ke chat IDAWATI. Belum ada transaksi yang ditandatangani/dikirim.','ok');
+  }catch(e){
+    log('Error: '+(e&&e.message?e.message:String(e)),'err');
+  }
+  b.disabled=false;
+}
+function copyOut(){
+  outEl.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+  else{document.execCommand('copy');log('Blok tersalin. Tempel ke chat IDAWATI.','ok');}
+}
+</script></body></html>
