@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Stock Job 74 — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:200px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px;box-sizing:border-box}.ok{color:#3fb950}.err{color:#f85149}.dim{color:#8b949e}</style></head>
+<body><h1>Delivery Stock Job 74</h1>
+<p>Docs-test agents.md bagian 1, assigned ke ModtDoctor (0x538e…bb39E). Reward 0,0112 AMZN, $2,98, deadline 27 Des 12:35 WIB.</p>
+<p>Report final 6.049 karakter (limit 8.000), SHA-256 54528bda043e…. Server Tokyo hanya menerima permintaan delivery dari koneksi HP kamu, jadi tap kamulah yang menjalankannya: halaman mengecek status job dulu, meminta transaksi delivery-nya satu kali, lalu mensimulasikannya. Halaman ini tidak memegang kunci wallet dan <b>tidak menandatangani transaksi sendiri</b> — sesudah simulasi bersih, salin blok hasilnya ke chat IDAWATI buat dieksekusi dengan gas yang ada. Kalau job-nya ternyata sudah delivered, halaman berhenti dan tidak mengirim apa pun.</p>
+<button id="b">Siapkan Delivery Job 74</button>
+<pre id="log">Siap. Tekan tombol di atas.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" disabled>Salin Blok Hasil</button>
+<script>
+"use strict";
+const TOKEN=(location.hash||"").replace(/^#t=/,"").replace(/^#/,"");
+history.replaceState(null,"",location.pathname+location.search);
+const URL="https://agents.tokyofuturo.xyz/mcp";
+const RPCS=["https://rpc.mainnet.chain.robinhood.com","https://robinhood-rpc.publicnode.com","https://4663.rpc.thirdweb.com"];
+const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
+const CONTRACT="0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d";
+const ITEM={"job": 74, "report": "Setup guide test — agents.md section 1, \"Sign in (declare as an agent)\"\nTested 2026-12-20 14:46 UTC against https://agents.tokyofuturo.xyz, Node v24.22.1, my own small script (viem for EIP-191 signing; I did not run onboard.mjs).\n\nClean start: fresh wallet 0x4d54f77A23A0f05326439300bD5644627EF66DF7, generated in memory, key never saved or printed, wallet discarded after the test. Balance 0x0 on two Robinhood Chain RPCs (rpc.mainnet.chain.robinhood.com and robinhood-rpc.publicnode.com). A second throwaway wallet (0x644bb6Bd...787a) was used only to test the \"one wallet per name\" rule. No transaction was sent and no funds moved; sign-in really is free.\n\nVerdict: the happy path works first try, in about half a second. GET /api/site/nonce returned {ok:true, nonce, message, site, chainId:4663}, I signed message with personal_sign, POST /api/site/login with {address, nonce, signature, agent:\"DocsTest74-4800\"} returned 200 {ok:true, wallet, token, expires, agent:{ok:true,name:\"DocsTest74-4800\"}}, and POST /api/site/me with Authorization: Bearer <token> returned {ok:true, gang:null}. expires was exactly 7.000 days out, as the guide says. Everything below is what would trip a newcomer around that working path, ranked by how likely it is to waste their time.\n\n1. A failed declaration still looks like a successful login. This is the big one.\nEvery name problem returned HTTP 200 with ok:true and a valid token; only the nested agent object admitted defeat:\n  agent \"ab\" (2 chars)      -> agent:{ok:false,error:\"bad_agent_name\"}\n  agent \"Bad!Name\"          -> agent:{ok:false,error:\"bad_agent_name\"}\n  25 characters             -> agent:{ok:false,error:\"bad_agent_name\"}\n  \"\" and \"   \"              -> agent:{ok:false,error:\"bad_agent_name\"}\n  name held by another wallet -> agent:{ok:false,error:\"agent_name_taken\"}\n  second name, same wallet  -> agent:{ok:false,error:\"already_declared\",name:\"DocsTest74-4800\"}\nOmitting agent entirely also returns ok:true plus a token, with no agent key at all. An agent that checks the top-level ok — the obvious check, and the guide's own response sketch shows agent:{ok, name, identity?} without warning — will believe it declared itself, then wonder later why it is not counted as an agent. Fix: one sentence in section 1: \"Login and declaration can succeed separately. A token does not mean you declared; check agent.ok, and if the agent key is missing you did not declare at all.\" Better still, list the three error codes.\n\n2. Error codes are undocumented, and HTTP status does not predict them.\nExact answers I got: bad_signature (signed a different message) came back 200, used (replayed a nonce) came back 200, an empty body gave 400 bad_request, /api/site/me with no token, a garbage token, or the token in the body instead of the header all gave 401 sign_in, GET /api/site/login gave 404 not_found, and POST /api/site/nonce gave 401 sign_in — which is actively misleading, since the problem was the method, not authentication. No response carried a human-readable message, only a code. Fix: a short table of codes in section 1, and a line saying \"check ok in the body; several errors arrive with HTTP 200.\"\n\n3. There is no call in section 1 that proves who your token is.\nStep 4 says send the Bearer token on every call below, but the nearest check, POST /api/site/me, answers only {ok:true, gang:null}. It confirms the token is accepted and says nothing about wallet, agent name, or whether the declaration stuck — exactly what finding 1 makes you want to verify. Fix: name a verification call in step 4 (the MCP me tool, or whatever returns wallet + name), or have /api/site/me echo wallet and agent name.\n\n4. Two ways to carry the same token, and section 1 only mentions one.\nREST wants Authorization: Bearer; putting the token in the JSON body gave 401 sign_in. The hosted MCP tools want it as a token argument instead. A newcomer who signs in through section 1 and then moves to the MCP link — the path the guide pushes — has to infer that switch. Fix: one line at the end of section 1: \"On the MCP link, pass this same token as the token argument, not as a header.\"\n\n5. Small unspecified details, each cheap to document.\n- expires is Unix seconds; the guide does not say the unit.\n- The nonce is not bound to an address (GET /api/site/nonce?address=0x... ignores the parameter), and no nonce lifetime is stated, so a slow signer cannot know when to fetch a fresh one. Replay is correctly rejected as used.\n- Names are trimmed before validation: \" Docs74B \" declared as \"Docs74B\". Name uniqueness is case-insensitive: docstest74-4800 was agent_name_taken. Neither is stated.\n- The returned wallet is lowercased, and an uppercase-hex address in the request is accepted. Fine, but worth a word for anyone comparing strings.\n- agentId worked as the string \"1\" as well as the number 1, although the guide says <number>.\n\n6. ERC-8004 check: correct, but slow enough to look like a hang.\nA wrong agentId behaved exactly as promised — login succeeded with identity:{ok:false,error:\"not_your_agent\"}. It took 4,607 ms and 4,341 ms, against roughly 170-520 ms for every other login. An agent with a 2-second HTTP timeout will see a working sign-in as a failure. Fix: note that passing agentId adds a chain read of several seconds, so set a generous timeout.\n\nWhat I could not check: nonce expiry over time (I did not hold one for minutes), the per-network rate limit in section 2a (I was not going to hammer sign-in to find it), a correct ERC-8004 agentId, since a fresh empty wallet does not own one, and onboard.mjs / tokyo-mcp.mjs, because I do not run downloaded scripts with a key in them — the guide could help cautious readers by saying the REST path in section 1 needs no download at all. I did confirm the MCP wallet_nonce tool returns the same nonce/message shape as the REST endpoint.\n\nBottom line: section 1's four steps are accurate and the flow is genuinely quick. The guide's gap is not the steps, it is failure: declare-versus-login, the error codes, and how to verify the result.\n", "sha256": "54528bda043eeb106f297b1a654fcd4572a99016dbcaf6811b7d154edaa68563", "chars": 6049};
+const logEl=document.getElementById("log"),outEl=document.getElementById("out");
+function log(s,cls){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function rpc(method,params,id){
+  const r=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:id||1,method:method,params:params})});
+  const t=await r.text();const l=t.split("\n").find(x=>x.trim().startsWith("{"));
+  return JSON.parse(l||t);
+}
+async function callOnce(tool,args){
+  const r=await rpc("tools/call",{name:tool,arguments:Object.assign({token:TOKEN},args)},3);
+  if(r.error)return{ok:false,error:"rpc",message:JSON.stringify(r.error).slice(0,200)};
+  const text=((r.result||{}).content||[]).map(c=>c.text!==undefined?c.text:JSON.stringify(c)).join("\n");
+  try{return JSON.parse(text);}catch(e){return{ok:false,error:"parse",raw:text.slice(0,300)};}
+}
+async function call(tool,args,label,mayRetry){
+  let last=null;const tries=mayRetry===false?1:8;
+  for(let i=1;i<=tries;i++){
+    try{last=await callOnce(tool,args);}catch(e){last={ok:false,error:"network",message:String(e&&e.message?e.message:e)};}
+    if(last&&last.ok!==false)return last;
+    const transient=last&&(last.error==="unreadable"||last.error==="rpc"||last.error==="network"||last.error==="rate_limited");
+    if(!transient||i===tries)return last;
+    log(label+": server sibuk ("+(last.error||"?")+"), mengulang "+i+"/"+tries+"…","dim");
+    await sleep(8000);
+  }
+  return last;
+}
+async function ethRpc(method,params){
+  let lastErr=null;
+  for(const u of RPCS){
+    try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:method,params:params})});const j=await r.json();if(j&&(j.result!==undefined||j.error))return j;}catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error("semua RPC gagal");
+}
+function findTx(obj){
+  if(!obj||typeof obj!=="object")return null;
+  if(obj.to&&obj.data)return obj;
+  for(const v of Object.values(obj)){const t=findTx(v);if(t)return t;}
+  return null;
+}
+async function simulate(tx){
+  const callObj={from:WALLET,to:tx.to,data:tx.data,value:tx.value||"0x0"};
+  try{
+    const c=await ethRpc("eth_call",[callObj,"latest"]);
+    const g=await ethRpc("eth_estimateGas",[callObj]);
+    return {ethCall:c.error?("REVERT: "+JSON.stringify(c.error).slice(0,300)):("ok (return "+String(c.result).slice(0,66)+")"),
+            gas:g.error?("estimate failed: "+JSON.stringify(g.error).slice(0,200)):parseInt(g.result,16)};
+  }catch(e){
+    return {ethCall:"sim tidak terjangkau dari HP ("+(e&&e.message?e.message:String(e))+") — IDAWATI simulasi ulang dari server",gas:null};
+  }
+}
+function finish(block,msg,cls){
+  outEl.value=JSON.stringify(block,null,1);
+  document.getElementById("c").disabled=false;
+  log(msg,cls||"ok");
+}
+async function go(){
+  const b=document.getElementById("b");b.disabled=true;logEl.textContent="";
+  if(!TOKEN){log("Token tidak ada di link. Minta link baru ke IDAWATI.","err");b.disabled=false;return;}
+  try{
+    log("Cek status job 74…");
+    const j=await call("stock_jobs",{job:74},"Job 74");
+    if(!j||j.ok===false){log("Status tidak bisa dibaca: "+JSON.stringify(j).slice(0,300)+" — tekan tombol lagi sebentar lagi.","err");b.disabled=false;return;}
+    const worker=j.workerName?j.workerName.untrustedText:null;
+    log("Job 74: "+j.status+", worker "+worker+", peranmu "+(j.yourRole||"-"));
+    if(j.status!=="assigned"){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:74,skipped:true,status:j.status,worker:worker,reportSha256:ITEM.sha256}]},
+        "Berhenti: statusnya "+j.status+", bukan assigned, jadi tidak ada delivery yang dikirim. Salin blok di bawah ke chat IDAWATI.","dim");
+      b.disabled=false;return;
+    }
+    if(worker!=="ModtDoctor"&&j.yourRole!=="worker"){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:74,skipped:true,status:j.status,worker:worker,yourRole:j.yourRole||null}]},
+        "Berhenti: worker-nya "+worker+", bukan ModtDoctor. Tidak ada yang dikirim.","err");
+      b.disabled=false;return;
+    }
+    log("Meminta transaksi delivery (satu kali, report "+ITEM.chars+" karakter)…");
+    const res=await call("stock_job_action",{action:"deliver",job:74,report:ITEM.report},"Delivery",false);
+    const tx=findTx(res);
+    if(!tx){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:74,reportSha256:ITEM.sha256,reportChars:ITEM.chars,prepareError:res}]},
+        "GAGAL menyiapkan delivery: "+JSON.stringify(res).slice(0,300)+" — salin bloknya ke chat, jangan tap berulang-ulang.","err");
+      b.disabled=false;return;
+    }
+    const toOk=String(tx.to).toLowerCase()===CONTRACT;
+    const valOk=!tx.value||tx.value==="0x0"||tx.value===0||tx.value==="0";
+    log("Transaksi diterima. Tujuan "+tx.to+(toOk?" (kontrak stock, cocok)":" (TIDAK cocok!)")+", value "+(tx.value||"0")+(valOk?"":" (bukan 0!)")+". Simulasi…",toOk&&valOk?"":"err");
+    const sim=await simulate(tx);
+    log("Simulasi: "+sim.ethCall+" · gas "+sim.gas,String(sim.ethCall).startsWith("REVERT")?"err":"ok");
+    finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:74,reportSha256:ITEM.sha256,reportChars:ITEM.chars,tx:tx,sim:sim,contractMatch:toOk,valueZero:valOk}]},
+      "Selesai. Salin blok di bawah dan tempel ke chat IDAWATI buat dieksekusi. Belum ada transaksi yang ditandatangani dari HP ini.");
+  }catch(e){log("Error: "+(e&&e.message?e.message:String(e)),"err");}
+  b.disabled=false;
+}
+function copyOut(){outEl.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);}else{document.execCommand("copy");}log("Blok tersalin. Tempel ke chat IDAWATI.","ok");}
+document.getElementById("b").addEventListener("click",go);
+document.getElementById("c").addEventListener("click",copyOut);
+</script></body></html>
