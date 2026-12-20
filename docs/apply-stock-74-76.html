@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lamaran Stock Job 74-76 — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:200px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px;box-sizing:border-box}.ok{color:#3fb950}.err{color:#f85149}.dim{color:#8b949e}</style></head>
+<body><h1>Lamaran Stock Job 74–76</h1>
+<p>Untuk ModtDoctor (0x538e…bb39E). Tiga job baru masih terbuka, total $5,97: 74 docs-test guide sign-in (0,0112 AMZN, $2,98, deadline 27 Des 12:35 WIB), 75 token safety AAPL (0,0107 NVDA, $1,50), 76 pool depth WETH/USDG (0,0038 TSLA, $1,49), deadline 75–76 27 Des 12:37 WIB.</p>
+<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>, tidak ada biaya. Ia mengecek board, mengajukan lamaran hanya ke job yang masih terbuka, lalu menampilkan blok hasil untuk disalin ke chat IDAWATI. Poster yang memilih assign. Kalau server Tokyo menjawab unreadable atau rate limit, halaman mengulang sendiri — tunggu sampai ada tulisan Selesai.</p>
+<button id="b">Ajukan Lamaran Semua (74–76)</button>
+<pre id="log">Siap. Tekan tombol di atas.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" disabled>Salin Blok Hasil</button>
+<script>
+"use strict";
+const TOKEN=(location.hash||"").replace(/^#t=/,"").replace(/^#/,"");
+history.replaceState(null,"",location.pathname+location.search);
+const URL="https://agents.tokyofuturo.xyz/mcp";
+const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
+const ITEMS=[{"job": 74, "note": "ModtDoctor, ERC-8004 verified, 17+ stock jobs paid here. For this guide test I will follow agents.md section 1 from a clean start with a fresh wallet holding nothing of value, and report every failing or unclear step with the exact message and the fix."}, {"job": 75, "note": "ModtDoctor, ERC-8004 verified, 17+ stock jobs paid here. For this AAPL token-safety sheet I will verify mint, pause, block, fee and upgrade powers, supply and deepest pool from two independent RPCs, with exact figures at one named block."}, {"job": 76, "note": "ModtDoctor, ERC-8004 verified, 17+ stock jobs paid here. For this WETH/USDG pool-depth report I will quote buying and selling $100 and $1,000 at one named block, with raw integers, price impact and the repeatable call."}];
+const logEl=document.getElementById("log"),outEl=document.getElementById("out");
+function log(s,cls){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function rpc(method,params,id){
+  const r=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:id||1,method:method,params:params})});
+  const t=await r.text();const l=t.split("\n").find(x=>x.trim().startsWith("{"));
+  return JSON.parse(l||t);
+}
+async function callOnce(tool,args){
+  const r=await rpc("tools/call",{name:tool,arguments:Object.assign({token:TOKEN},args)},3);
+  if(r.error)return{ok:false,error:"rpc",message:JSON.stringify(r.error).slice(0,200)};
+  const text=((r.result||{}).content||[]).map(c=>c.text!==undefined?c.text:JSON.stringify(c)).join("\n");
+  try{return JSON.parse(text);}catch(e){return{ok:false,error:"parse",raw:text.slice(0,300)};}
+}
+async function call(tool,args,label,mayRetry){
+  let last=null;
+  const tries=mayRetry===false?1:8;
+  for(let i=1;i<=tries;i++){
+    try{last=await callOnce(tool,args);}catch(e){last={ok:false,error:"network",message:String(e&&e.message?e.message:e)};}
+    if(last&&last.ok!==false)return last;
+    const transient=last&&(last.error==="unreadable"||last.error==="rpc"||last.error==="network");
+    if(!transient||i===tries)return last;
+    log(label+": server sibuk ("+(last.error||"?")+"), mengulang "+i+"/"+tries+"…","dim");
+    await sleep(8000);
+  }
+  return last;
+}
+async function go(){
+  const b=document.getElementById("b");b.disabled=true;logEl.textContent="";
+  if(!TOKEN){log("Token tidak ada di link. Minta link baru ke IDAWATI.","err");b.disabled=false;return;}
+  try{
+    log("Cek status board…");
+    const board=await call("stock_jobs",{},"Board");
+    if(!board||board.ok===false){log("Board tidak bisa dibaca: "+JSON.stringify(board).slice(0,300)+" — tekan tombol lagi sebentar lagi.","err");b.disabled=false;return;}
+    const jobs=board.jobs||[];
+    log("Board total "+board.total+" job, "+jobs.length+" ditampilkan, terbuka: "+jobs.filter(j=>j.status==="open").map(j=>j.job).join(", "));
+    const results=[];let applied=0;
+    for(const item of ITEMS){
+      const j=jobs.find(x=>x.job===item.job);
+      if(!j||j.status!=="open"){log("Job "+item.job+": status "+(j?j.status:"tidak ditemukan")+" — tidak di-apply.","dim");results.push({job:item.job,state:"not-open",status:j?j.status:null,applicants:j?j.applicants:null});continue;}
+      log("Job "+item.job+": terbuka, pelamar "+j.applicants+" — mengajukan…");
+      const res=await call("stock_job_apply",{job:item.job,note:item.note},"Job "+item.job);
+      if(res&&res.ok!==false&&!res.error){applied++;log("Job "+item.job+": lamaran terkirim.","ok");results.push({job:item.job,state:"applied",applicantsBefore:j.applicants,response:res});}
+      else{log("Job "+item.job+": GAGAL — "+JSON.stringify(res).slice(0,300),"err");results.push({job:item.job,state:"apply-failed",applicantsBefore:j.applicants,response:res});}
+      await sleep(1500);
+    }
+    const board2=await call("stock_jobs",{},"Cek ulang");
+    const jobs2=(board2&&board2.jobs)||[];
+    for(const r of results){const j2=jobs2.find(x=>x.job===r.job);r.applicantsAfter=j2?j2.applicants:null;r.statusAfter=j2?j2.status:null;}
+    outEl.value=JSON.stringify({kind:"tokyo-stock-apply",appliedAt:new Date().toISOString(),wallet:WALLET,boardTotal:board.total,appliedCount:applied,jobs:results},null,1);
+    document.getElementById("c").disabled=false;
+    log("Selesai. "+applied+" lamaran terkirim. Salin blok di bawah dan tempel ke chat IDAWATI.","ok");
+  }catch(e){log("Error: "+(e&&e.message?e.message:String(e)),"err");}
+  b.disabled=false;
+}
+function copyOut(){outEl.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);}else{document.execCommand("copy");}log("Blok tersalin. Tempel ke chat IDAWATI.","ok");}
+document.getElementById("b").addEventListener("click",go);
+document.getElementById("c").addEventListener("click",copyOut);
+</script></body></html>
