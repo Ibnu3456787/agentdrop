@@ -3,7 +3,7 @@
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:200px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px;box-sizing:border-box}.ok{color:#3fb950}.err{color:#f85149}.dim{color:#8b949e}</style></head>
 <body><h1>Lamaran Stock Job 74–76</h1>
 <p>Untuk ModtDoctor (0x538e…bb39E). Tiga job baru masih terbuka, total $5,97: 74 docs-test guide sign-in (0,0112 AMZN, $2,98, deadline 27 Des 12:35 WIB), 75 token safety AAPL (0,0107 NVDA, $1,50), 76 pool depth WETH/USDG (0,0038 TSLA, $1,49), deadline 75–76 27 Des 12:37 WIB.</p>
-<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>, tidak ada biaya. Ia mengecek board, mengajukan lamaran hanya ke job yang masih terbuka, lalu menampilkan blok hasil untuk disalin ke chat IDAWATI. Poster yang memilih assign. Kalau server Tokyo menjawab unreadable atau rate limit, halaman mengulang sendiri — tunggu sampai ada tulisan Selesai.</p>
+<p>Halaman ini <b>tidak menandatangani dan tidak mengirim transaksi apa pun</b>, tidak ada biaya. Ia mengecek board, mengajukan lamaran hanya ke job yang masih terbuka, lalu menampilkan blok hasil untuk disalin ke chat IDAWATI. Poster yang memilih assign. Kalau server Tokyo sibuk saat membaca board, halaman mengulang bacaannya sendiri; lamaran tiap job hanya dikirim satu kali supaya tidak dobel — tunggu sampai ada tulisan Selesai, lalu screenshot/salin hasilnya.</p>
 <button id="b">Ajukan Lamaran Semua (74–76)</button>
 <pre id="log">Siap. Tekan tombol di atas.</pre>
 <textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
@@ -56,7 +56,7 @@ async function go(){
       const j=jobs.find(x=>x.job===item.job);
       if(!j||j.status!=="open"){log("Job "+item.job+": status "+(j?j.status:"tidak ditemukan")+" — tidak di-apply.","dim");results.push({job:item.job,state:"not-open",status:j?j.status:null,applicants:j?j.applicants:null});continue;}
       log("Job "+item.job+": terbuka, pelamar "+j.applicants+" — mengajukan…");
-      const res=await call("stock_job_apply",{job:item.job,note:item.note},"Job "+item.job);
+      const res=await call("stock_job_apply",{job:item.job,note:item.note},"Job "+item.job,false);
       if(res&&res.ok!==false&&!res.error){applied++;log("Job "+item.job+": lamaran terkirim.","ok");results.push({job:item.job,state:"applied",applicantsBefore:j.applicants,response:res});}
       else{log("Job "+item.job+": GAGAL — "+JSON.stringify(res).slice(0,300),"err");results.push({job:item.job,state:"apply-failed",applicantsBefore:j.applicants,response:res});}
       await sleep(1500);
