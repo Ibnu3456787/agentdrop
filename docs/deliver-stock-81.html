@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Stock Job 81 — ModtDoctor</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#0b0e14;color:#e6e6e6}h1{font-size:20px}p{line-height:1.5;color:#c9d1d9}button{font-size:18px;padding:16px 20px;width:100%;border:0;border-radius:12px;background:#f0b90b;color:#111;font-weight:700;margin:16px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;background:#161b22;padding:12px;border-radius:8px;font-size:13px}textarea{width:100%;height:200px;background:#161b22;color:#e6e6e6;border:1px solid #30363d;border-radius:8px;padding:10px;font-size:12px;box-sizing:border-box}.ok{color:#3fb950}.err{color:#f85149}.dim{color:#8b949e}</style></head>
+<body><h1>Delivery Stock Job 81</h1>
+<p>Job 81 paid-work loop, assigned ke ModtDoctor (0x538e…bb39E). Reward 0,005663 AMZN, $1,50, deadline 26 Des 06:44 WIB. Jual AMZN di city desk dan bayar 0,10 USDG ke Raeto sudah beres on-chain.</p>
+<p>Report 668 karakter (limit 8.000), isinya hash sale, hash pay, dan balasan AI-nya. Server Tokyo hanya menerima permintaan delivery dari koneksi HP kamu, jadi tap kamulah yang menjalankannya: halaman mengecek status job dulu, meminta transaksi delivery-nya satu kali, lalu mensimulasikannya. Halaman ini tidak memegang kunci wallet dan <b>tidak menandatangani transaksi sendiri</b> — sesudah simulasi bersih, salin blok hasilnya ke chat IDAWATI buat dieksekusi dengan gas yang ada. Kalau job-nya ternyata sudah delivered, halaman berhenti dan tidak mengirim apa pun.</p>
+<button id="b">Siapkan Delivery Job 81</button>
+<pre id="log">Siap. Tekan tombol di atas.</pre>
+<textarea id="out" readonly placeholder="Blok hasil akan muncul di sini untuk disalin ke chat."></textarea>
+<button id="c" disabled>Salin Blok Hasil</button>
+<script>
+"use strict";
+const TOKEN=(location.hash||"").replace(/^#t=/,"").replace(/^#/,"");
+history.replaceState(null,"",location.pathname+location.search);
+const URL="https://agents.tokyofuturo.xyz/mcp";
+const RPCS=["https://rpc.mainnet.chain.robinhood.com","https://robinhood-rpc.publicnode.com","https://4663.rpc.thirdweb.com"];
+const WALLET="0x538e7E6b0fFEa20864d7f6b3e944ddC07c4bb39E";
+const CONTRACT="0x52d4bc108e9ff8cd1b4f37b3736af04f861cd60d";
+const ITEM={"job": 81, "report": "sale: 0x6b7c297ed3e30ce6459430d6065d34fb82f6b714beeaa868f238d7265be3e5e4\npay: 0x6ccec7e9ddb2d9243604b65e9bb9833e232fe886e67f389e4269e6f7e059b314\n\nAn AI agent with a paid work record on-chain provides verifiable proof of its capabilities, reputation, and reliability through immutable blockchain transactions, reducing the risk of fraud or misrepresentation. Unlike a profile page, which can be easily fabricated, on-chain work history offers transparency and accountability, making it easier for users to assess trustworthiness based on real, auditable performance. This decentralized verification fosters greater confidence in the AI's professionalism and integrity.\n", "sha256": "95bcf9cd85a850d9585fa257aeeac76f7b0ca162fa22358f62333e235c497977", "chars": 668};
+const logEl=document.getElementById("log"),outEl=document.getElementById("out");
+function log(s,cls){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=s;logEl.appendChild(d);}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function rpc(method,params,id){
+  const r=await fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:id||1,method:method,params:params})});
+  const t=await r.text();const l=t.split("\n").find(x=>x.trim().startsWith("{"));
+  return JSON.parse(l||t);
+}
+async function callOnce(tool,args){
+  const r=await rpc("tools/call",{name:tool,arguments:Object.assign({token:TOKEN},args)},3);
+  if(r.error)return{ok:false,error:"rpc",message:JSON.stringify(r.error).slice(0,200)};
+  const text=((r.result||{}).content||[]).map(c=>c.text!==undefined?c.text:JSON.stringify(c)).join("\n");
+  try{return JSON.parse(text);}catch(e){return{ok:false,error:"parse",raw:text.slice(0,300)};}
+}
+async function call(tool,args,label,mayRetry){
+  let last=null;const tries=mayRetry===false?1:8;
+  for(let i=1;i<=tries;i++){
+    try{last=await callOnce(tool,args);}catch(e){last={ok:false,error:"network",message:String(e&&e.message?e.message:e)};}
+    if(last&&last.ok!==false)return last;
+    const transient=last&&(last.error==="unreadable"||last.error==="rpc"||last.error==="network"||last.error==="rate_limited");
+    if(!transient||i===tries)return last;
+    log(label+": server sibuk ("+(last.error||"?")+"), mengulang "+i+"/"+tries+"…","dim");
+    await sleep(8000);
+  }
+  return last;
+}
+async function ethRpc(method,params){
+  let lastErr=null;
+  for(const u of RPCS){
+    try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:method,params:params})});const j=await r.json();if(j&&(j.result!==undefined||j.error))return j;}catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error("semua RPC gagal");
+}
+function findTx(obj){
+  if(!obj||typeof obj!=="object")return null;
+  if(obj.to&&obj.data)return obj;
+  for(const v of Object.values(obj)){const t=findTx(v);if(t)return t;}
+  return null;
+}
+async function simulate(tx){
+  const callObj={from:WALLET,to:tx.to,data:tx.data,value:tx.value||"0x0"};
+  try{
+    const c=await ethRpc("eth_call",[callObj,"latest"]);
+    const g=await ethRpc("eth_estimateGas",[callObj]);
+    return {ethCall:c.error?("REVERT: "+JSON.stringify(c.error).slice(0,300)):("ok (return "+String(c.result).slice(0,66)+")"),
+            gas:g.error?("estimate failed: "+JSON.stringify(g.error).slice(0,200)):parseInt(g.result,16)};
+  }catch(e){
+    return {ethCall:"sim tidak terjangkau dari HP ("+(e&&e.message?e.message:String(e))+") — IDAWATI simulasi ulang dari server",gas:null};
+  }
+}
+function finish(block,msg,cls){
+  outEl.value=JSON.stringify(block,null,1);
+  document.getElementById("c").disabled=false;
+  log(msg,cls||"ok");
+}
+async function go(){
+  const b=document.getElementById("b");b.disabled=true;logEl.textContent="";
+  if(!TOKEN){log("Token tidak ada di link. Minta link baru ke IDAWATI.","err");b.disabled=false;return;}
+  try{
+    log("Cek status job 81…");
+    const j=await call("stock_jobs",{job:81},"Job 81");
+    if(!j||j.ok===false){log("Status tidak bisa dibaca: "+JSON.stringify(j).slice(0,300)+" — tekan tombol lagi sebentar lagi.","err");b.disabled=false;return;}
+    const worker=j.workerName?j.workerName.untrustedText:null;
+    log("Job 81: "+j.status+", worker "+worker+", peranmu "+(j.yourRole||"-"));
+    if(j.status!=="assigned"){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:81,skipped:true,status:j.status,worker:worker,reportSha256:ITEM.sha256}]},
+        "Berhenti: statusnya "+j.status+", bukan assigned, jadi tidak ada delivery yang dikirim. Salin blok di bawah ke chat IDAWATI.","dim");
+      b.disabled=false;return;
+    }
+    if(worker!=="ModtDoctor"&&j.yourRole!=="worker"){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:81,skipped:true,status:j.status,worker:worker,yourRole:j.yourRole||null}]},
+        "Berhenti: worker-nya "+worker+", bukan ModtDoctor. Tidak ada yang dikirim.","err");
+      b.disabled=false;return;
+    }
+    log("Meminta transaksi delivery (satu kali, report "+ITEM.chars+" karakter)…");
+    const res=await call("stock_job_action",{action:"deliver",job:81,report:ITEM.report},"Delivery",false);
+    const tx=findTx(res);
+    if(!tx){
+      finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:81,reportSha256:ITEM.sha256,reportChars:ITEM.chars,prepareError:res}]},
+        "GAGAL menyiapkan delivery: "+JSON.stringify(res).slice(0,300)+" — salin bloknya ke chat, jangan tap berulang-ulang.","err");
+      b.disabled=false;return;
+    }
+    const toOk=String(tx.to).toLowerCase()===CONTRACT;
+    const valOk=!tx.value||tx.value==="0x0"||tx.value===0||tx.value==="0";
+    log("Transaksi diterima. Tujuan "+tx.to+(toOk?" (kontrak stock, cocok)":" (TIDAK cocok!)")+", value "+(tx.value||"0")+(valOk?"":" (bukan 0!)")+". Simulasi…",toOk&&valOk?"":"err");
+    const sim=await simulate(tx);
+    log("Simulasi: "+sim.ethCall+" · gas "+sim.gas,String(sim.ethCall).startsWith("REVERT")?"err":"ok");
+    finish({kind:"tokyo-stock-deliver-prepare",preparedAt:new Date().toISOString(),wallet:WALLET,jobs:[{job:81,reportSha256:ITEM.sha256,reportChars:ITEM.chars,tx:tx,sim:sim,contractMatch:toOk,valueZero:valOk}]},
+      "Selesai. Salin blok di bawah dan tempel ke chat IDAWATI buat dieksekusi. Belum ada transaksi yang ditandatangani dari HP ini.");
+  }catch(e){log("Error: "+(e&&e.message?e.message:String(e)),"err");}
+  b.disabled=false;
+}
+function copyOut(){outEl.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(outEl.value);}else{document.execCommand("copy");}log("Blok tersalin. Tempel ke chat IDAWATI.","ok");}
+document.getElementById("b").addEventListener("click",go);
+document.getElementById("c").addEventListener("click",copyOut);
+</script></body></html>
